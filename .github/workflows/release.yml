@@ -50,13 +50,20 @@ jobs:
             echo "::warning::Signing secrets are not set: building an unsigned APK"
           fi
 
-      - name: Build release APK
+      - name: Build release APK (signed)
+        if: steps.signing.outputs.signed == 'true'
         working-directory: phone
         env:
           SIGNING_KEY_ALIAS: ${{ secrets.SIGNING_KEY_ALIAS }}
           SIGNING_KEY_PASSWORD: ${{ secrets.SIGNING_KEY_PASSWORD }}
           SIGNING_STORE_PASSWORD: ${{ secrets.SIGNING_STORE_PASSWORD }}
           SIGNING_STORE_FILE: ${{ runner.temp }}/release.jks
+        run: ./gradlew assembleRelease --no-daemon
+
+      # No SIGNING_* variables at all here: the Gradle file treats any set variable as a signing request
+      - name: Build release APK (unsigned)
+        if: steps.signing.outputs.signed != 'true'
+        working-directory: phone
         run: ./gradlew assembleRelease --no-daemon
 
       - name: Collect and checksum
