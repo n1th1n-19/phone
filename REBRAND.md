@@ -69,7 +69,8 @@ The `*.md` exclude is needed because these planning docs name Fossify on purpose
 
 Allowed hits only:
 - `LICENSE` (if it names authors)
-- About screen credit string `based_on_fossify`
+- About screen credit strings `based_on_fossify`, `based_on_fossify_url` and the credit line in `contributors_label`
+- The third-party dependency `org.fossify:IndicatorFastScroll` in `gradle/libs.versions.toml` (an external artifact we do not own)
 - Original copyright headers in source files
 
 Anything else is a bug.
