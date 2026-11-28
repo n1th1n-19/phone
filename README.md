@@ -1,5 +1,7 @@
 # daystack Phone
 
+<img src="docs/app-icon.png" alt="daystack Phone app icon" width="96" align="right">
+
 An Android dialer with a calm, modern look: a Home screen with search, filters and favourites, and a pill-key keypad.
 
 Part of **daystack apps**, a suite of privacy-friendly Android apps (Phone, Messages, Contacts, Notes, Gallery, Files, Calendar) that share one design system.
