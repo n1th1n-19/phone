@@ -5,29 +5,11 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <org.daystack.commons.views.MyAppBarLayout
-        android:id="@+id/dialpad_appbar"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content">
-
-        <com.google.android.material.appbar.MaterialToolbar
-            android:id="@+id/dialpad_toolbar"
-            android:layout_width="match_parent"
-            android:layout_height="?attr/actionBarSize"
-            android:background="@color/color_primary"
-            app:menu="@menu/menu_dialpad"
-            app:title="@string/dialpad"
-            app:titleTextAppearance="@style/AppTheme.ActionBar.TitleTextStyle" />
-
-    </org.daystack.commons.views.MyAppBarLayout>
-
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/dialpad_holder"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_alignParentBottom="true"
-        android:focusableInTouchMode="true"
-        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+        android:focusableInTouchMode="true">
 
         <org.daystack.commons.views.MyTextView
             android:id="@+id/dialpad_placeholder"
@@ -40,7 +22,6 @@
             android:paddingEnd="@dimen/activity_margin"
             android:text="@string/no_contacts_found"
             android:textSize="@dimen/bigger_text_size"
-            android:textStyle="italic"
             android:visibility="gone"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -53,16 +34,16 @@
             android:clipToPadding="false"
             android:scrollbars="none"
             app:layoutManager="org.daystack.commons.views.MyLinearLayoutManager"
-            app:layout_constraintBottom_toTopOf="@+id/dialpad_input"
+            app:layout_constraintBottom_toTopOf="@+id/dialpad_sheet"
             app:layout_constraintTop_toTopOf="parent" />
 
+        <!-- Kept for the shared contact adapter; the keypad has no letter index. -->
         <com.reddit.indicatorfastscroll.FastScrollerView
             android:id="@+id/letter_fastscroller"
             android:layout_width="32dp"
             android:layout_height="0dp"
-            android:gravity="top"
-            android:paddingTop="@dimen/medium_margin"
-            app:layout_constraintBottom_toTopOf="@+id/dialpad_divider"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="@+id/dialpad_list"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="@+id/dialpad_list" />
 
@@ -70,68 +51,93 @@
             android:id="@+id/letter_fastscroller_thumb"
             android:layout_width="@dimen/fab_size"
             android:layout_height="0dp"
-            android:layout_marginEnd="@dimen/activity_margin"
-            app:layout_constraintBottom_toTopOf="@+id/dialpad_divider"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="@+id/dialpad_list"
             app:layout_constraintEnd_toStartOf="@+id/letter_fastscroller"
             app:layout_constraintTop_toTopOf="@+id/dialpad_list" />
 
-        <TextView
-            android:id="@+id/dialpad_divider"
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:background="@drawable/divider"
-            app:layout_constraintBottom_toTopOf="@+id/dialpad_input" />
-
-        <org.daystack.commons.views.MyEditText
-            android:id="@+id/dialpad_input"
-            android:contentDescription="@string/dialpad_number_field"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="64dp"
-            android:gravity="center"
-            android:inputType="phone"
-            android:layoutDirection="ltr"
-            android:textCursorDrawable="@null"
-            android:textSize="@dimen/dialpad_text_size"
-            app:layout_constraintBottom_toTopOf="@+id/dialpad_wrapper"
-            app:layout_constraintEnd_toStartOf="@+id/dialpad_clear_char"
-            app:layout_constraintStart_toStartOf="parent" />
-
-        <ImageView
-            android:id="@+id/dialpad_clear_char"
-            android:contentDescription="@string/dialpad_backspace"
-            android:layout_width="@dimen/normal_icon_size"
-            android:layout_height="0dp"
-            android:layout_marginEnd="@dimen/activity_margin"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:layoutDirection="ltr"
-            android:paddingStart="@dimen/medium_margin"
-            android:paddingEnd="@dimen/medium_margin"
-            android:src="@drawable/ic_clear_outline_vector"
-            app:layout_constraintBottom_toBottomOf="@+id/dialpad_input"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="@+id/dialpad_input" />
-
-        <include
-            android:id="@+id/dialpad_wrapper"
-            layout="@layout/dialpad"
+        <LinearLayout
+            android:id="@+id/dialpad_sheet"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="@dimen/medium_margin"
-            app:layout_constraintBottom_toTopOf="@+id/dialpad_call_button" />
+            android:background="@drawable/ds_sheet_background"
+            android:orientation="vertical"
+            android:paddingTop="8dp"
+            android:paddingBottom="12dp"
+            app:layout_constraintBottom_toBottomOf="parent">
 
-        <ImageView
-            android:id="@+id/dialpad_call_button"
-            android:layout_width="@dimen/dialpad_button_size"
-            android:layout_height="@dimen/dialpad_button_size"
-            android:layout_marginBottom="@dimen/activity_margin"
-            android:background="@drawable/ds_call_button"
-            android:contentDescription="@string/call_number"
-            android:padding="@dimen/normal_margin"
-            android:src="@drawable/ic_phone_vector"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent" />
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layoutDirection="ltr">
 
+                <ImageView
+                    android:id="@+id/dialpad_add_contact"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_gravity="center_vertical|start"
+                    android:layout_marginStart="12dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/add_number_to_contact"
+                    android:padding="12dp"
+                    android:src="@drawable/ic_add_person_vector"
+                    android:visibility="invisible" />
+
+                <org.daystack.commons.views.MyEditText
+                    android:id="@+id/dialpad_input"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="64dp"
+                    android:layout_marginEnd="64dp"
+                    android:background="@null"
+                    android:contentDescription="@string/dialpad_number_field"
+                    android:gravity="center"
+                    android:inputType="phone"
+                    android:layoutDirection="ltr"
+                    android:textCursorDrawable="@null"
+                    android:textSize="@dimen/dialpad_text_size" />
+
+                <ImageView
+                    android:id="@+id/dialpad_clear_char"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_gravity="center_vertical|end"
+                    android:layout_marginEnd="12dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/dialpad_backspace"
+                    android:padding="12dp"
+                    android:src="@drawable/ic_clear_outline_vector"
+                    android:visibility="invisible" />
+            </FrameLayout>
+
+            <include
+                android:id="@+id/dialpad_wrapper"
+                layout="@layout/dialpad"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/dialpad_call_button"
+                android:layout_width="wrap_content"
+                android:layout_height="56dp"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="8dp"
+                android:minWidth="168dp"
+                android:text="@string/call"
+                android:textSize="16sp"
+                app:backgroundTint="@color/ds_green"
+                app:cornerRadius="28dp"
+                app:icon="@drawable/ic_phone_vector"
+                app:iconGravity="textStart"
+                app:iconPadding="8dp"
+                app:iconTint="@color/ds_on_green" />
+        </LinearLayout>
     </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <include
+        android:id="@+id/dialpad_bottom_nav"
+        layout="@layout/bottom_nav"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom" />
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

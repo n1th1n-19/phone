@@ -222,87 +222,40 @@ One pattern for every list: centered `Title2` line, `Subhead` secondary explanat
 
 ## 4. Phone screens
 
+**Layout reference (2026-11-29):** the user supplied two screenshots of a two-tab phone app and asked for this layout. It replaces the earlier iOS-style tabs and large title. Colors, type and icons stay the daystack tokens. Nothing here copies another app's name, icons or artwork.
+
 ### 4.1 Structure
 
-Bottom tabs, in order: **Recents · Contacts · Keypad**. There is no Favorites tab (decision 2026-11-29). Until the keypad is embedded as a page, the Keypad entry opens the keypad screen and the previous tab stays selected.
+A bottom navigation bar with two destinations: **Home** and **Keypad**. The app opens on Home. There is no Favorites tab and no Contacts tab: favourites sit at the top of Home and contacts open from "View contacts" and from search.
 
-**The app always opens on Recents.** Settings → General → Default tab can change this (Recents, Contacts or Last used); Recents is preselected. These entry points override the default for that launch only:
+- Bar: surface color, 80dp plus bottom inset, hairline on top. Each item is a 24dp icon in a 64×32dp pill indicator with a label below. The selected item has a filled pill (`ds_bg_card_pressed`), a filled glyph and a medium-weight label.
+- The bar shows on Home, Contacts and Keypad. Home and Keypad are separate screens with the same bar; switching has no animation so it reads as one tab bar.
+- Dial intents (`ACTION_DIAL`, `tel:`) open Keypad with the number filled. The missed-call notification opens Home with the Missed filter.
 
-- dial intents (`ACTION_DIAL`, `tel:` links, `ACTION_CALL_BUTTON`) → Keypad with the number filled
-- missed-call notification → Recents, Missed filter
-- opening the call log (`content://call_log/calls`) → Recents
-- `voicemail:` → Keypad, call placed to voicemail number
+### 4.2 Home
 
-Replaces Fossify's top ViewPager tabs and FAB dialpad. An exported activity that handles dial and view intents stays and routes to the main screen.
+Top to bottom, all in one scrolling column:
 
-### 4.2 Favorites
+1. **Search pill**: 56dp high, fully rounded, `ds_bg_card`. Menu icon at the start (opens settings, block list, clear history, about), hint "Search contacts". No microphone button until voice search exists.
+2. **Filter chips**, one horizontal row: **All · Missed · Contacts · Unknown**. Selected chip is filled, others outlined. Spam chips are not offered because the app has no spam database.
+3. **Favourites** section: title with a collapse chevron, a "View contacts" pill button at the end, and a horizontal row of circular avatars (56dp) with the name below. A small phone badge sits on each avatar; tap places a call. Hidden when there are no starred contacts.
+4. **Call history** grouped by day: section headers "Today", "Yesterday", "Older". Each call is a rounded card (16dp radius, 2dp gap between cards): avatar, name with repeat count "(2)", a line with call-type icon, label and time ("Mobile · Sat, 7:53 pm"), the SIM name on a third line when dual SIM, and a call button at the end. Missed calls use `ds_red` text plus the missed icon.
 
-Removed. The app has no Favorites tab. Starred contacts remain a contact property.
+Tap a card = open call detail; call button = call back. Long-press = action sheet. Search filters both favourites and history.
 
-### 4.3 Recents
+### 4.3 Contacts
 
-- Header: "Recents", subtitle "N missed calls" when > 0. Segmented control under title: **All | Missed**.
-- Rows: name or number (red if missed), call-type icon + label (`LabelMono`: "mobile", "outgoing"), trailing time and ⓘ.
-- Time: today as a clock time in the user's 12/24-hour format, then "Yesterday", weekday, date. Refreshes at midnight and on time zone change.
-- Grouping: consecutive entries with the same normalized number and the same type (incoming, outgoing, missed) form one row "(3)". Row time is the latest call. Deleting a group deletes all of its entries.
-- Numbers are compared in normalized form, so `+1 555 0123` and `555 0123` match.
-- Types shown: incoming, outgoing, missed, rejected, blocked, voicemail, answered elsewhere. Dual SIM shows the SIM label.
-- Tap = call back. Swipe = call/message. Edit → delete rows, "Clear" all with confirmation alert.
-- Search by name or number. Filters: type, SIM, date.
-- Missed count may use `DisplayDot`.
+Opened from "View contacts" or search. Same search pill at the top, alphabetical list with a fast-scroll index, contact detail on tap. Back returns to Home.
 
-### 4.3a Call detail (ⓘ)
+### 4.4 Keypad
 
-- Sheet with name or number, quick actions (call, message, video if available), then grouped rows: the list of calls in the group with time, type and duration; "Add to contacts" for unknown numbers; "Block this caller"; "Share number"; notes.
-- Unknown or private number: no call/message actions, no add-to-contacts.
+- Top: suggested contacts as rounded cards (avatar, name, label and number, call button), most relevant first; with a typed number they filter to matches.
+- A rounded sheet (28dp top radius, `ds_bg_card`) holds the number field, a backspace button that appears only when the field is not empty, and the 3×4 keys.
+- Keys are wide pills (28dp radius, `ds_bg_grouped` fill), digit 32sp, letters 11sp. Key 1 shows a voicemail glyph.
+- **Call** is a green pill with a phone icon and the word "Call".
+- Long-press 0 = "+", long-press 1 = voicemail, 2–9 speed dial. Emergency numbers and service codes are never intercepted.
 
-### 4.4 Contacts
-
-- Header: "Contacts", "+" action, search field.
-- "My card" row at top when the device has a profile. Hidden otherwise.
-- Alphabet section headers (sticky) built from the locale's alphabet (ICU `AlphabeticIndex`), plus "#"; fast-scroll index on the right edge.
-- Tap → contact detail sheet (big avatar, initials when there is no photo, name, quick action row: message / call / video / mail as round tinted buttons, then grouped number/email rows). Buttons for unavailable actions (no email, no video) are disabled, not hidden.
-- Swipe = call/message.
-- Respects the account filter. Hidden contacts stay hidden.
-
-### 4.4a Groups
-
-- Contacts → "Groups". A list of groups, "+" to create, tap to edit members. Groups use the system contact groups so other apps see them. A contact can be in several groups; groups have a user-set order used for sound rules.
-
-### 4.4b Sounds
-
-- Contact detail and group detail have grouped rows **Ringtone** and **Notification** (value is the tone name, chevron). Tap opens the system tone picker (includes Default and Silent).
-- Precedence: contact tone → group tone (first group in the user's order) → app default (Settings → Sounds) → system default. A row that is overridden shows "Overridden by contact" or "From group <name>".
-- Ringtone is stored in the contact's own ringtone field, so the system plays it and Do Not Disturb, silent mode, volume and Bluetooth all work normally. A short hint says it plays only when the ringer is on.
-- Notification tone applies to the missed-call notification. Each distinct tone gets its own notification channel, created on first use, capped at 10; more than that uses the default channel.
-- A tone that no longer exists shows "Tone unavailable, using default" and the field is cleared.
-- Without permission to write contacts the rows are disabled with an explanation.
-- Details and edge cases: [EDGE_CASES.md](EDGE_CASES.md) section "Sounds".
-
-### 4.5 Keypad
-
-```
-          +1 555 0123        ⌫
-     ┌───┐   ┌───┐   ┌───┐
-     │ 1 │   │ 2 │   │ 3 │
-     │   │   │ABC│   │DEF│
-     └───┘   └───┘   └───┘
-      …4 GHI  5 JKL  6 MNO
-      …7 PQRS 8 TUV  9 WXYZ
-      …  *     0 +     #
-              ( 📞 )
-```
-
-- 3×4 grid of **78dp circles**, `ds_bg_field` fill, digit `KeypadDigit`, letters `Caption` spaced.
-- Spacing 24dp horizontal, 16dp vertical, grid centered, sits low on screen. On short screens and landscape the circles shrink (3.9).
-- Press: fill lightens/darkens + DTMF tone (setting) + haptic. Both follow the system "dial pad tones" and touch-feedback settings.
-- Long-press 0 = "+". Long-press 1 = voicemail; if no voicemail number is set, show an alert that says so with a settings button. Long-press 2–9 = speed dial (Fossify feature, kept).
-- Number field on top in `DisplayDot` (turns into Inter for non-Latin or when the dot style is off), auto-formatted by the user's country, shrinks as it grows; backspace appears only when non-empty (long-press clears). Numbers always read left to right.
-- Smart dial: digits match contact names (T9) and numbers; best match appears under the number ("John Appleseed — mobile").
-- Emergency numbers are never blocked, swapped for a suggestion, or confirmed. USSD and service codes (`*#06#`, `*123#`) are sent as typed, with `#` encoded.
-- **Call button:** 78dp `ds_green` circle, `ds_on_green` filled phone icon. Dual-SIM: remember the last SIM used per contact; with no default calling SIM, a SIM picker sheet opens. With no SIM only emergency numbers can be called.
-
-### 4.6 In-call screen
+### 4.5 In-call screen
 
 - Background: darkened contact photo, or dark gradient from accent when no photo, or dot-grid texture (setting).
 - Top: name (`Title2`, white, two lines then ellipsis), number or label (Subhead, white 70%), timer in `DisplayDot`. "Unknown" for hidden numbers.
@@ -315,7 +268,7 @@ Removed. The app has no Favorites tab. Starred contacts remain a contact propert
 - The screen turns off near the ear (proximity), unless speaker or Bluetooth is active.
 - Incoming: name + number label, red decline (left), green accept (right), plus "Remind me" and "Message" small actions (hidden when the device cannot send them). No slide-to-answer. When the phone is in use a heads-up notification appears; when locked, the full-screen call screen shows over the lock screen. Option to hide name and photo on the lock screen.
 
-### 4.7 Settings
+### 4.6 Settings
 
 - iOS-style inset-grouped settings:
   - **General:** default tab, swipe actions, tab order, contact name format.

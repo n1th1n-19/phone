@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="true">
+        <shape android:shape="rectangle">
+            <corners android:radius="@dimen/ds_keypad_radius" />
+            <solid android:color="@color/ds_bg_card_pressed" />
+        </shape>
+    </item>
+    <item android:state_focused="true">
+        <shape android:shape="rectangle">
+            <corners android:radius="@dimen/ds_keypad_radius" />
+            <solid android:color="@color/ds_bg_grouped" />
+            <stroke android:width="2dp" android:color="@color/ds_label" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="@dimen/ds_keypad_radius" />
+            <solid android:color="@color/ds_bg_grouped" />
+        </shape>
+    </item>
+</selector>

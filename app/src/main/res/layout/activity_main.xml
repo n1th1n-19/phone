@@ -27,13 +27,22 @@
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-    <!-- Outside the scrolling holder: that holder is made taller than the screen while the header is open. -->
+    <!-- The page tabs only drive the pager now; the visible bar is the shared Home/Keypad bar below. -->
     <com.google.android.material.tabs.TabLayout
         android:id="@+id/main_tabs_holder"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom"
+        android:visibility="gone"
         app:tabIndicator="@null"
         app:tabMinWidth="150dp"
         app:tabRippleColor="@null" />
+
+    <!-- Outside the scrolling holder: that holder is made taller than the screen while the header is open. -->
+    <include
+        android:id="@+id/main_bottom_nav"
+        layout="@layout/bottom_nav"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom" />
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

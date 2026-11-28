@@ -96,9 +96,19 @@ class DialpadActivity : SimpleActivity() {
 
         binding.apply {
             setupEdgeToEdge(
-                padBottomImeAndSystem = listOf(dialpadList, dialpadHolder)
+                padTopSystem = listOf(dialpadList),
+                padBottomImeAndSystem = listOf(dialpadBottomNav.root)
             )
-            setupMaterialScrollListener(binding.dialpadList, binding.dialpadAppbar)
+            setupBottomNav(dialpadBottomNav.root, keypadSelected = true)
+            // The pager above the bar keeps clear of it
+            dialpadBottomNav.root.addOnLayoutChangeListener { _, _, top, _, bottom, _, _, _, _ ->
+                val params = dialpadHolder.layoutParams as android.view.ViewGroup.MarginLayoutParams
+                if (params.bottomMargin != bottom - top) {
+                    params.bottomMargin = bottom - top
+                    dialpadHolder.layoutParams = params
+                }
+            }
+            dialpadAddContact.setOnClickListener { addNumberToContact() }
         }
 
         binding.dialpadWrapper.apply {
@@ -117,7 +127,6 @@ class DialpadActivity : SimpleActivity() {
             }
         }
 
-        setupOptionsMenu()
         speedDialValues = config.getSpeedDialValues()
         privateCursor = getMyContactsCursor(favoritesOnly = false, withPhoneNumbersOnly = true)
 
@@ -180,11 +189,6 @@ class DialpadActivity : SimpleActivity() {
 
         val properPrimaryColor = getProperPrimaryColor()
         binding.apply {
-            val callIcon = resources.getColoredDrawableWithColor(
-                drawableId = R.drawable.ic_phone_vector,
-                color = getColor(org.daystack.commons.R.color.ds_on_green)
-            )
-            dialpadCallButton.setImageDrawable(callIcon)
 
             letterFastscroller.textColor = getProperTextColor().getColorStateList()
             letterFastscroller.pressedTextColor = properPrimaryColor
@@ -198,17 +202,6 @@ class DialpadActivity : SimpleActivity() {
         super.onResume()
         updateTextColors(binding.dialpadHolder)
         binding.dialpadClearChar.applyColorFilter(getProperTextColor())
-        setupTopAppBar(binding.dialpadAppbar, NavigationIcon.Arrow)
-    }
-
-    private fun setupOptionsMenu() {
-        binding.dialpadToolbar.setOnMenuItemClickListener { menuItem ->
-            when (menuItem.itemId) {
-                R.id.add_number_to_contact -> addNumberToContact()
-                else -> return@setOnMenuItemClickListener false
-            }
-            return@setOnMenuItemClickListener true
-        }
     }
 
     private fun checkDialIntent(): Boolean {
@@ -267,6 +260,8 @@ class DialpadActivity : SimpleActivity() {
     }
 
     private fun dialpadValueChanged(text: String) {
+        binding.dialpadClearChar.visibility = if (text.isEmpty()) View.INVISIBLE else View.VISIBLE
+        binding.dialpadAddContact.visibility = if (text.isEmpty()) View.INVISIBLE else View.VISIBLE
         val len = text.length
         if (len > 8 && text.startsWith("*#*#") && text.endsWith("#*#*")) {
             val secretCode = text.substring(4, text.length - 4)

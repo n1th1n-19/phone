@@ -67,9 +67,10 @@ class MainActivity : SimpleActivity() {
         appLaunched(BuildConfig.APPLICATION_ID)
         setupOptionsMenu()
         refreshMenuItems()
-        setupEdgeToEdge(padBottomImeAndSystem = listOf(binding.mainTabsHolder))
+        setupEdgeToEdge(padBottomImeAndSystem = listOf(binding.mainBottomNav.root))
+        setupBottomNav(binding.mainBottomNav.root, keypadSelected = false)
         // The pager sits above the tab bar, which is not part of the pager's own layout
-        binding.mainTabsHolder.addOnLayoutChangeListener { _, _, top, _, bottom, _, _, _, _ ->
+        binding.mainBottomNav.root.addOnLayoutChangeListener { _, _, top, _, bottom, _, _, _, _ ->
             val barHeight = bottom - top
             val params = binding.mainHolder.layoutParams as ViewGroup.MarginLayoutParams
             if (params.bottomMargin != barHeight) {
@@ -488,6 +489,11 @@ class MainActivity : SimpleActivity() {
         Intent(applicationContext, DialpadActivity::class.java).apply {
             startActivity(this)
         }
+    }
+
+    fun onHomeReselected() {
+        getCurrentFragment()?.scrollListToTop()
+        binding.mainMenu.expandNow()
     }
 
     private fun updateLargeTitle() {

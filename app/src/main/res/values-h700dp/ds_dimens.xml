@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <dimen name="ds_keypad_key">78dp</dimen>
-    <dimen name="ds_keypad_gap_h">12dp</dimen>
-    <dimen name="ds_keypad_gap_v">8dp</dimen>
-    <dimen name="ds_keypad_digit">36sp</dimen>
+    <dimen name="ds_keypad_key">62dp</dimen>
+    <dimen name="ds_keypad_radius">31dp</dimen>
+    <dimen name="ds_keypad_gap_h">3dp</dimen>
+    <dimen name="ds_keypad_gap_v">3dp</dimen>
+    <dimen name="ds_keypad_digit">32sp</dimen>
     <dimen name="ds_keypad_letters">11sp</dimen>
 </resources>

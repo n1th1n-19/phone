@@ -93,4 +93,5 @@
     <string name="faq_3_text">daystack Phone only displays contacts that have a phone number associated with them. Contacts without a phone number are not shown in the app.</string>
     <string name="dialpad_backspace">Delete last digit</string>
     <string name="dialpad_number_field">Phone number</string>
+    <string name="nav_home">Home</string>
 </resources>

@@ -41,6 +41,10 @@ abstract class MyViewPagerFragment<BINDING : MyViewPagerFragment.InnerBinding>(c
     /** Absolute scroll offset of this page's list. */
     fun listScrollOffset(): Int = listView()?.computeVerticalScrollOffset() ?: 0
 
+    fun scrollListToTop() {
+        listView()?.smoothScrollToPosition(0)
+    }
+
     fun startNameWithSurnameChanged(startNameWithSurname: Boolean) {
         if (this !is RecentsFragment) {
             (innerBinding.fragmentList?.adapter as? ContactsAdapter)?.apply {
