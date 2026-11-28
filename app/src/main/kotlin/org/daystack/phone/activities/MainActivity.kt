@@ -557,7 +557,7 @@ class MainActivity : SimpleActivity() {
         val stroke = getColor(org.daystack.commons.R.color.ds_separator)
         val checked = intArrayOf(android.R.attr.state_checked)
         listOf(header.chipAll, header.chipMissed, header.chipContacts, header.chipUnknown).forEach { chip ->
-            chip.chipBackgroundColor = ColorStateList(arrayOf(checked, intArrayOf()), intArrayOf(selectedFill, Color.TRANSPARENT))
+            chip.chipBackgroundColor = ColorStateList(arrayOf(checked, intArrayOf()), intArrayOf(selectedFill, getColor(org.daystack.commons.R.color.ds_bg_grouped)))
             chip.chipStrokeColor = ColorStateList(arrayOf(checked, intArrayOf()), intArrayOf(Color.TRANSPARENT, stroke))
             chip.chipStrokeWidth = resources.displayMetrics.density
             chip.setTextColor(label)

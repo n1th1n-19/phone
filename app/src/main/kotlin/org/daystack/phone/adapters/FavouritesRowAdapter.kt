@@ -33,7 +33,7 @@ class FavouritesRowAdapter(
         val contact = contacts[position]
         val name = contact.getNameToDisplay()
         holder.binding.apply {
-            favouriteName.text = name
+            favouriteName.text = name.substringBefore(' ')
             favouriteName.setTextColor(textColor)
             favouriteCallBadge.applyColorFilter(textColor)
             SimpleContactsHelper(root.context).loadContactImage(contact.photoUri, favouriteAvatar, name)
