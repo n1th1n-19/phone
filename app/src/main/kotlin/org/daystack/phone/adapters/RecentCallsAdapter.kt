@@ -72,7 +72,9 @@ class RecentCallsAdapter(
     private val showOverflowMenu: Boolean,
     private val itemDelete: (List<RecentCall>) -> Unit = {},
     itemClick: (Any) -> Unit,
-    val profileIconClick: ((Any) -> Unit)? = null
+    val profileIconClick: ((Any) -> Unit)? = null,
+    /** The trailing call button. When null it does what a row tap does. */
+    private val callClick: ((Any) -> Unit)? = null
 ) : MyRecyclerViewListAdapter<CallLogItem>(activity, recyclerView, RecentCallsDiffCallback(), itemClick) {
 
     private lateinit var outgoingCallIcon: Drawable
@@ -595,6 +597,13 @@ class RecentCallsAdapter(
                 }
 
                 itemRecentsType.setImageDrawable(drawable)
+                itemRecentsType.contentDescription = activity.getString(
+                    when (call.type) {
+                        Calls.OUTGOING_TYPE -> R.string.call_type_outgoing
+                        Calls.MISSED_TYPE -> R.string.call_type_missed
+                        else -> R.string.call_type_incoming
+                    }
+                )
 
                 overflowMenuIcon.beVisibleIf(showOverflowMenu)
                 overflowMenuIcon.drawable.apply {
@@ -603,7 +612,7 @@ class RecentCallsAdapter(
                 }
 
                 overflowMenuIcon.setOnClickListener {
-                    itemClick(call)
+                    (callClick ?: itemClick).invoke(call)
                 }
             }
         }

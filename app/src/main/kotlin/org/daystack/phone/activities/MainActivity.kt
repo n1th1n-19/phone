@@ -502,6 +502,10 @@ class MainActivity : SimpleActivity() {
         }
     }
 
+    fun expandHeader() {
+        binding.mainMenu.expandNow()
+    }
+
     fun onHomeReselected() {
         getCurrentFragment()?.scrollListToTop()
         binding.mainMenu.expandNow()

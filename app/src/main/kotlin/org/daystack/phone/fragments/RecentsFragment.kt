@@ -164,6 +164,8 @@ class RecentsFragment(
                 showOrHidePlaceholder(true)
                 recentsPlaceholder2.beGoneIf(context.hasPermission(PERMISSION_READ_CALL_LOG))
                 recentsList.beGone()
+                // Nothing to scroll, so the header cannot be reopened by scrolling
+                (activity as? MainActivity)?.expandHeader()
             }
         } else {
             binding.apply {
@@ -181,7 +183,17 @@ class RecentsFragment(
                     itemDelete = { deleted ->
                         allRecentCalls = allRecentCalls.filter { it !in deleted }
                     },
+                    // A row opens the contact (or offers to add the number); only the call button calls
                     itemClick = {
+                        val recentCall = it as RecentCall
+                        val contact = findContactByCall(recentCall)
+                        if (contact != null) {
+                            activity?.startContactDetailsIntent(contact)
+                        } else {
+                            activity?.startAddContactIntent(recentCall.phoneNumber)
+                        }
+                    },
+                    callClick = {
                         val recentCall = it as RecentCall
                         activity?.startCallWithConfirmationCheck(recentCall.phoneNumber, recentCall.name)
                     },
