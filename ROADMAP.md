@@ -27,23 +27,23 @@ Each phase ends with an exit check. Commits stay small, one topic each.
 
 ## Tooling phase
 
-**T0 Test tooling setup.** JDK 21, env vars, AVDs, public `phone-testers` repo from the mobile-agent-testers template, `setup.sh`, smoke run on the demo app. See [TESTING.md](TESTING.md).
-Exit: `collect.sh` prints a SUMMARY for the demo run.
+**T0 Test tooling setup ✅.** JDK 21 in `~/.local/jdks`, public `phone-testers` repo from the mobile-agent-testers template, `setup.sh`, Phone builds and is tested in CI with fake seeded data. See [TESTING.md](TESTING.md). The local emulator crashes on this machine, so CI screenshots are the way to see the app.
 
 ## Build phases
 
-**P0 Setup**
+**P0 Setup ✅**
 - JDK 21 and Android SDK (`platforms;android-36`, build-tools, platform-tools, system images for API 26, 31, 34, 36) in `~/Android/Sdk`.
 - Create `commons/` repo (docs + upstream remote `FossifyOrg/commons`). Merge upstream into `phone/` and `commons/`.
 - Composite build: `includeBuild("../commons")` with explicit dependency substitution and a clear error if the folder is missing.
 - Audit: min SDK, product flavors and applicationId suffix, permissions, merged manifest (no `INTERNET`).
 - Exit: stock Fossify Phone runs from local source; TESTING.md commands corrected.
 
-**P1 Rebrand**
+**P1 Rebrand ✅**
 - `tools/rebrand.sh`, rename in `commons` then `phone` per [REBRAND.md](REBRAND.md), strings in all locales, About credit row, icons, remove `.github` and `fastlane`, decide the MissingTranslation approach.
 - Exit: scoped grep clean, installs beside Fossify, calls work.
 
-**P2 Commons restyle**
+**P2 Commons restyle (in progress)**
+Done: tokens, Inter default font, font licenses, Mono default accent, round keypad. Next: large-title header, inset-grouped rows, switch, alerts, sheets, edit mode, swipe helper.
 - Tokens (alpha-first hex), Inter + Doto + Space Mono, icon set, large-title header, grouped rows, switch, alerts, sheets, action sheets, edit mode, `DsSwipeCallHelper`, `DsPrefs`, token contrast test.
 - Exit: every Fossify-derived screen looks restyled; contrast test passes.
 

@@ -27,7 +27,7 @@ Anyone who receives a daystack APK is entitled to the source: the public reposit
 - **Space Mono** by Colophon Foundry, SIL Open Font License 1.1.
 - **Material Symbols (Rounded)** by Google, Apache License 2.0.
 
-The licence texts ship in `third_party/` and in the app's "Licenses" row.
+The licence texts ship in the commons repo under `third_party/` and in the app's "Licenses" row.
 
 Apple, iOS, SF Pro, SF Symbols, Samsung, One UI and Nothing are trademarks of their owners. daystack is not affiliated with them and ships none of their fonts, icons, glyph artwork or logos. The design is inspired by their public design language and guidelines.
 
