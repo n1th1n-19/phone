@@ -12,7 +12,7 @@ Goal: nothing a user sees says Fossify, except the required credits. This is a *
 | Library Maven coordinate | `org.fossify:commons` | `org.daystack:commons` |
 | Launcher label | Phone | Phone |
 | Full name (About, store-like text) | Fossify Phone | daystack Phone |
-| GitHub repo | FossifyOrg/Phone | n1th1n-19/daystack-phone |
+| GitHub repo | FossifyOrg/Phone | n1th1n-19/phone |
 
 Later apps follow the same map: `org.daystack.messages`, `.contacts`, `.notes`, `.gallery`, `.filemanager` (label "Files"), `.calendar`.
 
@@ -21,6 +21,15 @@ Later apps follow the same map: `org.daystack.messages`, `.contacts`, `.notes`, 
 1. Bring in upstream source (`git remote add upstream https://github.com/FossifyOrg/Phone`, merge with `--allow-unrelated-histories`, keep our docs on conflict).
 2. Rename in **one dedicated commit** per repo, no UI changes mixed in.
 3. Build, install, smoke test before any redesign work.
+4. Keep the rename as a script, `tools/rebrand.sh`, that is safe to run twice. To take an upstream fix later, convert the patch with the same substitutions, then `git am`. This avoids hand-fixing package paths in every cherry-pick.
+
+## Merge pitfalls
+
+- Unrelated-history merge conflicts on `README.md`, `.gitignore`, `CLAUDE.md`: keep ours. Take upstream's `LICENSE`.
+- Delete upstream `.github/` workflows (they reference Fossify signing secrets), `FUNDING`, renovate config and `fastlane/`.
+- Upstream ships about 80 locales. New daystack strings exist only in English, and Android lint treats `MissingTranslation` as a release-build error. Either mark new strings `tools:ignore="MissingTranslation"` or drop non-English locales in v1. Decide at the rebrand commit.
+- After every upstream merge, check the merged manifest has no `INTERNET` permission (`aapt2 dump permissions app.apk`).
+- Launcher label "Phone" matches the stock dialer in the default-app picker. The icon is the distinguishing part.
 
 ## Rename checklist
 
@@ -53,11 +62,13 @@ Later apps follow the same map: `org.daystack.messages`, `.contacts`, `.notes`, 
 ## Final check
 
 ```sh
-grep -rIin fossify . --exclude-dir=.git --exclude-dir=build
+grep -rIin fossify . --exclude-dir=.git --exclude-dir=build --exclude-dir=.gradle --exclude='*.md'
 ```
 
+The `*.md` exclude is needed because these planning docs name Fossify on purpose. Markdown that ships with the app (`CHANGELOG.md`, in-app text files) is checked by hand.
+
 Allowed hits only:
-- `LICENSE` (if it names authors), `CREDITS.md`, `README.md` credit section
+- `LICENSE` (if it names authors)
 - About screen credit string `based_on_fossify`
 - Original copyright headers in source files
 

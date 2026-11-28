@@ -10,7 +10,9 @@ daystack Phone is a fork of **Fossify Phone**, and the daystack shared library i
 
 Fossify itself continues the Simple Mobile Tools project. All original code is copyright its authors and is used under the GNU General Public License v3.0.
 
-What daystack changes: the visual design (iOS-style layout, One UI header, swipe-to-call), the app name, package names and icons. The core dialer logic comes from Fossify. If you like the functionality, please support the Fossify project.
+What daystack changes (GPL-3.0 section 5 modification notice): the visual design (iOS-style layout, One UI header, swipe-to-call), the app name, package names and icons, custom ringtones per contact and group, and extra settings. Modified starting 2026-11. The core dialer logic comes from Fossify. If you like the functionality, please support the Fossify project.
+
+Anyone who receives a daystack APK is entitled to the source: the public repository linked in the About screen must be reachable before an APK is shared.
 
 ## Where credit shows in the app
 
@@ -21,9 +23,13 @@ What daystack changes: the visual design (iOS-style layout, One UI header, swipe
 ## Third-party design assets
 
 - **Inter** typeface by Rasmus Andersson, SIL Open Font License 1.1.
+- **Doto** (dot-matrix display font) by Óliver Lalan and The Doto Project Authors, SIL Open Font License 1.1.
+- **Space Mono** by Colophon Foundry, SIL Open Font License 1.1.
 - **Material Symbols (Rounded)** by Google, Apache License 2.0.
 
-Apple, iOS, SF Pro, SF Symbols, Samsung and One UI are trademarks of their owners. daystack is not affiliated with them and ships none of their fonts, icons or artwork. The design is inspired by their public design guidelines.
+The licence texts ship in `third_party/` and in the app's "Licenses" row.
+
+Apple, iOS, SF Pro, SF Symbols, Samsung, One UI and Nothing are trademarks of their owners. daystack is not affiliated with them and ships none of their fonts, icons, glyph artwork or logos. The design is inspired by their public design language and guidelines.
 
 ## License
 

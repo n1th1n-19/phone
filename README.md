@@ -8,11 +8,13 @@ Part of **daystack apps**, a suite of privacy-friendly Android apps (Phone, Mess
 
 ## What it will be
 
-- Bottom tab bar: Favorites · Recents · Contacts · Keypad
+- Bottom tab bar: Favorites · Recents · Contacts · Keypad. Opens on Recents.
 - Round iOS-style keypad
 - Swipe a contact right to call, left to message (Samsung style)
 - Tall One UI header that keeps content in thumb reach
-- Accent color from your wallpaper (Material You)
+- Accent color from your wallpaper (Material You), or a calm monochrome look with one red signal and dot-matrix numbers
+- Different ringtone and notification sound for a single contact or a group
+- Block list, quick replies, reminders, smart dial and many settings
 - Rounded, filled icons and the Inter typeface
 - No ads, no trackers, no internet permission
 
@@ -22,6 +24,8 @@ Part of **daystack apps**, a suite of privacy-friendly Android apps (Phone, Mess
 |------|-------------|
 | [DESIGN.md](DESIGN.md) | Design system and screen specs |
 | [RESEARCH.md](RESEARCH.md) | Research on Fossify, iOS, One UI and Material You |
+| [EDGE_CASES.md](EDGE_CASES.md) | Edge cases found in the plan, with fixes |
+| [FEATURES.md](FEATURES.md) | Features, settings and what is not planned |
 | [REBRAND.md](REBRAND.md) | How the Fossify fork gets renamed to daystack |
 | [ROADMAP.md](ROADMAP.md) | Phases and app order |
 | [TESTING.md](TESTING.md) | How each build gets tested |

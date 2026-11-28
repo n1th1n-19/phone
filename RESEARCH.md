@@ -70,4 +70,24 @@ What makes something read as "iOS" on Android:
 
 ## 5. The daystack mix
 
-Apple is the base look and structure. One UI adds the tall header and swipe-to-call. Material You supplies the accent color and Android-native behavior. Details in [DESIGN.md](DESIGN.md).
+Apple is the base look and structure. One UI adds the tall header and swipe-to-call. Material You supplies the accent color and Android-native behavior. Nothing adds a flavor layer (section 6). Details in [DESIGN.md](DESIGN.md).
+
+## 6. Nothing (Nothing OS)
+
+Sources are fan-made design references, not official Nothing documents: [uichemy](https://uichemy.com/design-skills/nothing-design/), [nothing-design-skill](https://github.com/dominikmartn/nothing-design-skill/blob/main/nothing-design/SKILL.md), [Doto on Fontsource](https://fontsource.org/fonts/doto/about).
+
+- **Palette:** near-monochrome (black, white, greys) with one red signal, about `#D71921`. Color is an event, not decoration.
+- **Type:** Ndot (dot-matrix display), NType 82 (sans headlines), Lettera Mono (small uppercase labels). All three are proprietary. Open stand-ins: **Doto** (dot-matrix, OFL) and **Space Mono** (OFL). Nothing OS 3.0 reportedly dropped the dot font from body text and brought it back after complaints, so it is for display only.
+- **Principles:** subtract, structure is ornament, type does the work, controls look like controls, one surprise per screen, percussive rather than fluid motion, dot-grid texture in one zone at most.
+- **What daystack takes:** monochrome default accent, one red, dot-matrix numbers, mono labels, snappy motion, dot texture. It keeps iOS structure.
+- **Not taken:** Nothing fonts, logos, glyph artwork, the Nothing name in the UI.
+
+## 7. Android APIs the design depends on
+
+- **Telecom:** `InCallService` and `ROLE_DIALER` (default phone app), `TelecomManager.placeCall`, `Call` (hold, swap, conference, DTMF), `CallAudioState` for audio routes, `BlockedNumberContract` (default dialer only).
+- **Per-contact ringtone:** `ContactsContract.Contacts.CUSTOM_RINGTONE`. The system plays it, so silent mode, Do Not Disturb and volume rules apply. Taking over ringing (`IN_CALL_SERVICE_RINGING`) would make the app responsible for all of those, so v1 does not.
+- **Notification sound:** set on the notification channel and fixed after creation, so one channel per tone.
+- **Call log:** `CallLog.Calls` types include rejected, blocked, voicemail and answered-externally.
+- **Gestures:** gesture navigation reserves screen edges (system gesture insets). Predictive back needs `enableOnBackInvokedCallback`.
+- **Blur:** `RenderEffect` blurs a view's own content. Backdrop blur exists only for windows (`Window.setBackgroundBlurRadius`) and can be disabled by the system.
+- **Test tooling:** [mobile-agent-testers](https://github.com/pierridotite/mobile-agent-testers), emulator telephony commands (`adb emu gsm call`).
