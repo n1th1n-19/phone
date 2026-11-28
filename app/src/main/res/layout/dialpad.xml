@@ -1,347 +1,276 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<!-- 3x4 keypad of round keys, DESIGN.md 4.5. Key size comes from ds_keypad_key, which steps down on short screens. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/dialpad_holder"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_alignParentBottom="true"
     android:focusableInTouchMode="true"
+    android:gravity="center_horizontal"
     android:layoutDirection="ltr"
-    android:paddingStart="@dimen/medium_margin"
-    android:paddingTop="@dimen/medium_margin"
-    android:paddingEnd="@dimen/medium_margin"
+    android:orientation="vertical"
     tools:ignore="HardcodedText">
 
-    <RelativeLayout
-        android:id="@+id/dialpad_1_holder"
-        style="@style/DialpadButtonStyle"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:contentDescription="@string/one"
-        app:layout_constraintBottom_toBottomOf="@+id/dialpad_2_holder"
-        app:layout_constraintEnd_toStartOf="@+id/dialpad_2_holder"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="@+id/dialpad_2_holder">
-
-        <org.daystack.commons.views.MyTextView
-            android:id="@+id/dialpad_1"
-            style="@style/DialpadNumberStyle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_alignParentTop="true"
-            android:text="1" />
-
-    </RelativeLayout>
-
-    <RelativeLayout
-        android:id="@+id/dialpad_2_holder"
-        style="@style/DialpadButtonStyle"
-        android:layout_width="0dp"
+    <LinearLayout
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="@dimen/medium_margin"
-        android:contentDescription="@string/two"
-        app:layout_constraintBottom_toTopOf="@+id/dialpad_5_holder"
-        app:layout_constraintEnd_toStartOf="@+id/dialpad_3_holder"
-        app:layout_constraintStart_toEndOf="@+id/dialpad_1_holder">
+        android:orientation="horizontal">
 
-        <org.daystack.commons.views.MyTextView
-            android:id="@+id/dialpad_2"
-            style="@style/DialpadNumberStyle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="2" />
+        <LinearLayout
+            android:id="@+id/dialpad_1_holder"
+            style="@style/DialpadButtonStyle"
+            android:contentDescription="@string/one">
 
-        <org.daystack.commons.views.MyTextView
-            android:id="@+id/dialpad_2_letters"
-            style="@style/DialpadLetterStyle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_below="@+id/dialpad_2"
-            android:layout_marginBottom="@dimen/small_margin"
-            android:text="ABC" />
-    </RelativeLayout>
+            <org.daystack.commons.views.MyTextView
+                android:id="@+id/dialpad_1"
+                style="@style/DialpadNumberStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="1" />
+        </LinearLayout>
 
-    <RelativeLayout
-        android:id="@+id/dialpad_3_holder"
-        style="@style/DialpadButtonStyle"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:contentDescription="@string/three"
-        app:layout_constraintBottom_toBottomOf="@+id/dialpad_2_holder"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@+id/dialpad_2_holder"
-        app:layout_constraintTop_toTopOf="@+id/dialpad_2_holder">
+        <LinearLayout
+            android:id="@+id/dialpad_2_holder"
+            style="@style/DialpadButtonStyle"
+            android:contentDescription="@string/two">
 
-        <org.daystack.commons.views.MyTextView
-            android:id="@+id/dialpad_3"
-            style="@style/DialpadNumberStyle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="3" />
+            <org.daystack.commons.views.MyTextView
+                android:id="@+id/dialpad_2"
+                style="@style/DialpadNumberStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="2" />
 
-        <org.daystack.commons.views.MyTextView
-            android:id="@+id/dialpad_3_letters"
-            style="@style/DialpadLetterStyle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_below="@+id/dialpad_3"
-            android:text="DEF" />
-    </RelativeLayout>
+            <org.daystack.commons.views.MyTextView
+                android:id="@+id/dialpad_2_letters"
+                style="@style/DialpadLetterStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="ABC" />
+        </LinearLayout>
 
-    <RelativeLayout
-        android:id="@+id/dialpad_4_holder"
-        style="@style/DialpadButtonStyle"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:contentDescription="@string/four"
-        app:layout_constraintBottom_toBottomOf="@+id/dialpad_5_holder"
-        app:layout_constraintEnd_toStartOf="@+id/dialpad_5_holder"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="@+id/dialpad_5_holder">
+        <LinearLayout
+            android:id="@+id/dialpad_3_holder"
+            style="@style/DialpadButtonStyle"
+            android:contentDescription="@string/three">
 
-        <org.daystack.commons.views.MyTextView
-            android:id="@+id/dialpad_4"
-            style="@style/DialpadNumberStyle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="4" />
+            <org.daystack.commons.views.MyTextView
+                android:id="@+id/dialpad_3"
+                style="@style/DialpadNumberStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="3" />
 
-        <org.daystack.commons.views.MyTextView
-            android:id="@+id/dialpad_4_letters"
-            style="@style/DialpadLetterStyle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_below="@+id/dialpad_4"
-            android:text="GHI" />
-    </RelativeLayout>
+            <org.daystack.commons.views.MyTextView
+                android:id="@+id/dialpad_3_letters"
+                style="@style/DialpadLetterStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="DEF" />
+        </LinearLayout>
+    </LinearLayout>
 
-    <RelativeLayout
-        android:id="@+id/dialpad_5_holder"
-        style="@style/DialpadButtonStyle"
-        android:layout_width="0dp"
+    <LinearLayout
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="@dimen/medium_margin"
-        android:contentDescription="@string/five"
-        app:layout_constraintBottom_toTopOf="@+id/dialpad_8_holder"
-        app:layout_constraintEnd_toStartOf="@+id/dialpad_6_holder"
-        app:layout_constraintStart_toEndOf="@+id/dialpad_4_holder">
+        android:orientation="horizontal">
 
-        <org.daystack.commons.views.MyTextView
-            android:id="@+id/dialpad_5"
-            style="@style/DialpadNumberStyle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="5" />
+        <LinearLayout
+            android:id="@+id/dialpad_4_holder"
+            style="@style/DialpadButtonStyle"
+            android:contentDescription="@string/four">
 
-        <org.daystack.commons.views.MyTextView
-            android:id="@+id/dialpad_5_letters"
-            style="@style/DialpadLetterStyle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_below="@+id/dialpad_5"
-            android:layout_marginBottom="@dimen/small_margin"
-            android:text="JKL" />
-    </RelativeLayout>
+            <org.daystack.commons.views.MyTextView
+                android:id="@+id/dialpad_4"
+                style="@style/DialpadNumberStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="4" />
 
-    <RelativeLayout
-        android:id="@+id/dialpad_6_holder"
-        style="@style/DialpadButtonStyle"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:contentDescription="@string/six"
-        app:layout_constraintBottom_toBottomOf="@+id/dialpad_5_holder"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@+id/dialpad_5_holder"
-        app:layout_constraintTop_toTopOf="@+id/dialpad_5_holder">
+            <org.daystack.commons.views.MyTextView
+                android:id="@+id/dialpad_4_letters"
+                style="@style/DialpadLetterStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="GHI" />
+        </LinearLayout>
 
-        <org.daystack.commons.views.MyTextView
-            android:id="@+id/dialpad_6"
-            style="@style/DialpadNumberStyle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="6" />
+        <LinearLayout
+            android:id="@+id/dialpad_5_holder"
+            style="@style/DialpadButtonStyle"
+            android:contentDescription="@string/five">
 
-        <org.daystack.commons.views.MyTextView
-            android:id="@+id/dialpad_6_letters"
-            style="@style/DialpadLetterStyle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_below="@+id/dialpad_6"
-            android:text="MNO" />
-    </RelativeLayout>
+            <org.daystack.commons.views.MyTextView
+                android:id="@+id/dialpad_5"
+                style="@style/DialpadNumberStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="5" />
 
-    <RelativeLayout
-        android:id="@+id/dialpad_7_holder"
-        style="@style/DialpadButtonStyle"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:contentDescription="@string/seven"
-        app:layout_constraintBottom_toBottomOf="@+id/dialpad_8_holder"
-        app:layout_constraintEnd_toStartOf="@+id/dialpad_8_holder"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="@+id/dialpad_8_holder">
+            <org.daystack.commons.views.MyTextView
+                android:id="@+id/dialpad_5_letters"
+                style="@style/DialpadLetterStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="JKL" />
+        </LinearLayout>
 
-        <org.daystack.commons.views.MyTextView
-            android:id="@+id/dialpad_7"
-            style="@style/DialpadNumberStyle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="7" />
+        <LinearLayout
+            android:id="@+id/dialpad_6_holder"
+            style="@style/DialpadButtonStyle"
+            android:contentDescription="@string/six">
 
-        <org.daystack.commons.views.MyTextView
-            android:id="@+id/dialpad_7_letters"
-            style="@style/DialpadLetterStyle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_below="@+id/dialpad_7"
-            android:text="PQRS" />
-    </RelativeLayout>
+            <org.daystack.commons.views.MyTextView
+                android:id="@+id/dialpad_6"
+                style="@style/DialpadNumberStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="6" />
 
-    <RelativeLayout
-        android:id="@+id/dialpad_8_holder"
-        style="@style/DialpadButtonStyle"
-        android:layout_width="0dp"
+            <org.daystack.commons.views.MyTextView
+                android:id="@+id/dialpad_6_letters"
+                style="@style/DialpadLetterStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="MNO" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="@dimen/medium_margin"
-        android:contentDescription="@string/eight"
-        app:layout_constraintBottom_toTopOf="@+id/dialpad_0_holder"
-        app:layout_constraintEnd_toStartOf="@+id/dialpad_9_holder"
-        app:layout_constraintStart_toEndOf="@+id/dialpad_7_holder">
+        android:orientation="horizontal">
 
-        <org.daystack.commons.views.MyTextView
-            android:id="@+id/dialpad_8"
-            style="@style/DialpadNumberStyle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="8" />
+        <LinearLayout
+            android:id="@+id/dialpad_7_holder"
+            style="@style/DialpadButtonStyle"
+            android:contentDescription="@string/seven">
 
-        <org.daystack.commons.views.MyTextView
-            android:id="@+id/dialpad_8_letters"
-            style="@style/DialpadLetterStyle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_below="@+id/dialpad_8"
-            android:layout_marginBottom="@dimen/small_margin"
-            android:text="TUV" />
-    </RelativeLayout>
+            <org.daystack.commons.views.MyTextView
+                android:id="@+id/dialpad_7"
+                style="@style/DialpadNumberStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="7" />
 
-    <RelativeLayout
-        android:id="@+id/dialpad_9_holder"
-        style="@style/DialpadButtonStyle"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:contentDescription="@string/nine"
-        app:layout_constraintBottom_toBottomOf="@+id/dialpad_8_holder"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@+id/dialpad_8_holder"
-        app:layout_constraintTop_toTopOf="@+id/dialpad_8_holder">
+            <org.daystack.commons.views.MyTextView
+                android:id="@+id/dialpad_7_letters"
+                style="@style/DialpadLetterStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="PQRS" />
+        </LinearLayout>
 
-        <org.daystack.commons.views.MyTextView
-            android:id="@+id/dialpad_9"
-            style="@style/DialpadNumberStyle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="9" />
+        <LinearLayout
+            android:id="@+id/dialpad_8_holder"
+            style="@style/DialpadButtonStyle"
+            android:contentDescription="@string/eight">
 
-        <org.daystack.commons.views.MyTextView
-            android:id="@+id/dialpad_9_letters"
-            style="@style/DialpadLetterStyle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_below="@+id/dialpad_9"
-            android:text="WXYZ" />
-    </RelativeLayout>
+            <org.daystack.commons.views.MyTextView
+                android:id="@+id/dialpad_8"
+                style="@style/DialpadNumberStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="8" />
 
-    <RelativeLayout
-        android:id="@+id/dialpad_asterisk_holder"
-        style="@style/DialpadButtonStyle"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:contentDescription="@string/asterisk"
-        app:layout_constraintBottom_toBottomOf="@+id/dialpad_0_holder"
-        app:layout_constraintEnd_toStartOf="@+id/dialpad_0_holder"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="@+id/dialpad_0_holder">
+            <org.daystack.commons.views.MyTextView
+                android:id="@+id/dialpad_8_letters"
+                style="@style/DialpadLetterStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="TUV" />
+        </LinearLayout>
 
-        <org.daystack.commons.views.MyTextView
-            android:id="@+id/dialpad_asterisk"
-            style="@style/DialpadNumberStyle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_centerInParent="true"
-            android:text="*" />
-    </RelativeLayout>
+        <LinearLayout
+            android:id="@+id/dialpad_9_holder"
+            style="@style/DialpadButtonStyle"
+            android:contentDescription="@string/nine">
 
-    <RelativeLayout
-        android:id="@+id/dialpad_0_holder"
-        style="@style/DialpadButtonStyle"
-        android:layout_width="0dp"
+            <org.daystack.commons.views.MyTextView
+                android:id="@+id/dialpad_9"
+                style="@style/DialpadNumberStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="9" />
+
+            <org.daystack.commons.views.MyTextView
+                android:id="@+id/dialpad_9_letters"
+                style="@style/DialpadLetterStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="WXYZ" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="@dimen/medium_margin"
-        android:contentDescription="@string/zero"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toStartOf="@+id/dialpad_hashtag_holder"
-        app:layout_constraintStart_toEndOf="@+id/dialpad_asterisk_holder">
+        android:orientation="horizontal">
 
-        <org.daystack.commons.views.MyTextView
-            android:id="@+id/dialpad_0"
-            style="@style/DialpadNumberStyle"
+        <LinearLayout
+            android:id="@+id/dialpad_asterisk_holder"
+            style="@style/DialpadButtonStyle"
+            android:contentDescription="@string/asterisk">
+
+            <org.daystack.commons.views.MyTextView
+                android:id="@+id/dialpad_asterisk"
+                style="@style/DialpadNumberStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="*" />
+        </LinearLayout>
+
+        <FrameLayout
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="0" />
+            android:layout_height="wrap_content">
 
-        <org.daystack.commons.views.MyTextView
-            android:id="@+id/dialpad_plus_letters"
-            style="@style/DialpadLetterStyle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_below="@+id/dialpad_0"
-            android:layout_marginBottom="@dimen/small_margin"
-            android:text="+" />
+            <LinearLayout
+                android:id="@+id/dialpad_0_holder"
+                style="@style/DialpadButtonStyle"
+                android:contentDescription="@string/zero">
 
-    </RelativeLayout>
+                <org.daystack.commons.views.MyTextView
+                    android:id="@+id/dialpad_0"
+                    style="@style/DialpadNumberStyle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="0" />
 
-    <RelativeLayout
-        android:id="@+id/dialpad_plus_holder"
-        style="@style/DialpadButtonStyle"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:contentDescription="@string/zero"
-        android:visibility="gone"
-        app:layout_constraintBottom_toBottomOf="@+id/dialpad_0_holder"
-        app:layout_constraintEnd_toStartOf="@+id/dialpad_hashtag_holder"
-        app:layout_constraintStart_toEndOf="@+id/dialpad_asterisk_holder"
-        app:layout_constraintTop_toTopOf="@+id/dialpad_0_holder">
+                <org.daystack.commons.views.MyTextView
+                    android:id="@+id/dialpad_plus_letters"
+                    style="@style/DialpadLetterStyle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="+" />
+            </LinearLayout>
 
-        <org.daystack.commons.views.MyTextView
-            android:id="@+id/dialpad_plus_alt"
-            style="@style/DialpadNumberStyle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_centerInParent="true"
-            android:text="+" />
+            <LinearLayout
+                android:id="@+id/dialpad_plus_holder"
+                style="@style/DialpadButtonStyle"
+                android:contentDescription="@string/zero"
+                android:visibility="gone">
 
-    </RelativeLayout>
+                <org.daystack.commons.views.MyTextView
+                    android:id="@+id/dialpad_plus_alt"
+                    style="@style/DialpadNumberStyle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="+" />
+            </LinearLayout>
+        </FrameLayout>
 
-    <RelativeLayout
-        android:id="@+id/dialpad_hashtag_holder"
-        style="@style/DialpadButtonStyle"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:contentDescription="@string/hashtag"
-        app:layout_constraintBottom_toBottomOf="@+id/dialpad_0_holder"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@+id/dialpad_0_holder"
-        app:layout_constraintTop_toTopOf="@+id/dialpad_0_holder">
+        <LinearLayout
+            android:id="@+id/dialpad_hashtag_holder"
+            style="@style/DialpadButtonStyle"
+            android:contentDescription="@string/hashtag">
 
-        <org.daystack.commons.views.MyTextView
-            android:id="@+id/dialpad_hashtag"
-            style="@style/DialpadNumberStyle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_centerInParent="true"
-            android:text="#" />
-
-    </RelativeLayout>
-</androidx.constraintlayout.widget.ConstraintLayout>
+            <org.daystack.commons.views.MyTextView
+                android:id="@+id/dialpad_hashtag"
+                style="@style/DialpadNumberStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="#" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>
