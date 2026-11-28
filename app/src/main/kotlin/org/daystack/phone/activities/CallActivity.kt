@@ -591,12 +591,20 @@ class CallActivity : SimpleActivity() {
 
             callerAvatar.apply {
                 if (avatarUri.isNullOrEmpty()) {
-                    val bgColor = getProperPrimaryColor()
-                    setBackgroundResource(R.drawable.circle_background)
-                    setImageResource(R.drawable.ic_person_vector)
-                    setPadding(resources.getDimensionPixelSize(R.dimen.activity_margin))
-                    applyColorFilter(bgColor.getContrastColor())
-                    background.applyColorFilter(bgColor)
+                    if (name.isNotEmpty()) {
+                        // Colored circle with the contact's initial, the same one the lists use
+                        background = null
+                        setPadding(0)
+                        clearColorFilter()
+                        setImageBitmap(SimpleContactsHelper(this@CallActivity).getContactLetterIcon(name))
+                    } else {
+                        val bgColor = getProperPrimaryColor()
+                        setBackgroundResource(R.drawable.circle_background)
+                        setImageResource(R.drawable.ic_person_vector)
+                        setPadding(resources.getDimensionPixelSize(R.dimen.normal_margin))
+                        applyColorFilter(bgColor.getContrastColor())
+                        background.applyColorFilter(bgColor)
+                    }
                 } else {
                     if (!isFinishing && !isDestroyed) {
                         Glide.with(this)

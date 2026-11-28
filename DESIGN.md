@@ -163,7 +163,7 @@ Rules:
 
 ### 3.5 Alerts and sheets
 
-- **Alert** (confirmations): 270dp minimum width, 14dp radius, centered title (Headline) + message (Footnote), buttons separated by hairlines. Destructive button red, default button semibold. Width grows and buttons stack when text wraps (long labels, 200% font). Content scrolls in landscape.
+- **Alert** (confirmations): 270dp minimum width, 28dp radius (follows the two-tab layout reference), centered title (Headline) + message (Footnote), buttons separated by hairlines. Destructive button red, default button semibold. Width grows and buttons stack when text wraps (long labels, 200% font). Content scrolls in landscape.
 - **Sheet** (pickers, options, forms): bottom sheet, 12dp top radius, 36×5dp grabber, medium + large detents. The grabber exposes expand/collapse as accessibility actions. On wide screens a sheet is centered at 600dp max.
 - **Action sheet** (long-press menus): stacked rounded group + separate "Cancel" card.
 - Restyle `MaterialAlertDialog.App` and Fossify's dialog helpers.
@@ -270,7 +270,7 @@ Opened from "View contacts" or search. Same search pill at the top, alphabetical
 
 ### 4.6 Settings
 
-- iOS-style inset-grouped settings:
+- Settings are rounded cards on the grouped background: each section has a small secondary-color title above a 16dp-radius card, no full-width rules between rows. Same for About, FAQ and licenses. Sections:
   - **General:** default tab, swipe actions, tab order, contact name format.
   - **Appearance:** theme (system/light/dark), accent (Mono / iOS blue / dynamic / custom), dot-matrix style on/off, AMOLED black, row density.
   - **Sounds:** default ringtone and notification tone, dial pad tones, vibration, haptic strength.
