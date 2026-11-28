@@ -421,6 +421,7 @@ class ContactsAdapter(
 
             if (!activity.isDestroyed) {
                 SimpleContactsHelper(root.context).loadContactImage(contact.photoUri, itemContactImage, contact.getNameToDisplay())
+                itemContactImage.contentDescription = contact.getNameToDisplay()
             }
         }
     }

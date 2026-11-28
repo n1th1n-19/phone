@@ -568,6 +568,7 @@ class RecentCallsAdapter(
                 }
 
                 SimpleContactsHelper(root.context).loadContactImage(call.photoUri, itemRecentsImage, call.name)
+                itemRecentsImage.contentDescription = name
 
                 itemRecentsImage.apply {
                     if (profileIconClick != null) {
