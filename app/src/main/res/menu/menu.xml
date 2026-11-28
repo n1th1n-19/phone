@@ -6,14 +6,13 @@
     <item
         android:id="@+id/sort"
         android:icon="@drawable/ic_sort_vector"
-        android:showAsAction="always"
         android:title="@string/sort_by"
-        app:showAsAction="ifRoom" />
+        app:showAsAction="never" />
     <item
         android:id="@+id/filter"
         android:icon="@drawable/ic_filter_vector"
         android:title="@string/filter"
-        app:showAsAction="ifRoom" />
+        app:showAsAction="never" />
     <item
         android:id="@+id/create_new_contact"
         android:icon="@drawable/ic_plus_vector"

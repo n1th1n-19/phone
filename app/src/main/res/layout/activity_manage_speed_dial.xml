@@ -1,56 +1,19 @@
-<?xml version="1.0" encoding="utf-8"?>
-<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/manage_speed_dial_coordinator"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent">
+<?xml version='1.0' encoding='UTF-8'?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:tools="http://schemas.android.com/tools" android:id="@+id/manage_speed_dial_coordinator" android:layout_width="match_parent" android:layout_height="match_parent">
 
-    <org.daystack.commons.views.MyAppBarLayout
-        android:id="@+id/manage_speed_dial_appbar"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+    <org.daystack.commons.views.MyAppBarLayout android:id="@+id/manage_speed_dial_appbar" android:layout_width="match_parent" android:layout_height="wrap_content">
 
-        <com.google.android.material.appbar.MaterialToolbar
-            android:id="@+id/manage_speed_dial_toolbar"
-            android:layout_width="match_parent"
-            android:layout_height="?attr/actionBarSize"
-            android:background="@color/color_primary"
-            app:title="@string/manage_speed_dial"
-            app:titleTextAppearance="@style/AppTheme.ActionBar.TitleTextStyle" />
+        <com.google.android.material.appbar.MaterialToolbar android:id="@+id/manage_speed_dial_toolbar" android:layout_width="match_parent" android:layout_height="?attr/actionBarSize" android:background="@color/color_primary" app:title="@string/manage_speed_dial" app:titleTextAppearance="@style/AppTheme.ActionBar.TitleTextStyle"/>
 
     </org.daystack.commons.views.MyAppBarLayout>
 
-    <androidx.core.widget.NestedScrollView
-        android:id="@+id/manage_speed_dial_scrollview"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:fillViewport="true"
-        android:scrollbars="none"
-        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+    <androidx.core.widget.NestedScrollView android:id="@+id/manage_speed_dial_scrollview" android:layout_width="match_parent" android:layout_height="wrap_content" android:fillViewport="true" android:scrollbars="none" app:layout_behavior="@string/appbar_scrolling_view_behavior">
 
-        <LinearLayout
-            android:id="@+id/manage_speed_dial_holder"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            tools:ignore="HardcodedText">
+        <LinearLayout android:id="@+id/manage_speed_dial_holder" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" tools:ignore="HardcodedText">
 
-            <org.daystack.commons.views.MyTextView
-                android:id="@+id/manage_speed_dial_label"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:padding="@dimen/normal_margin"
-                android:text="@string/speed_dial_label"
-                android:textSize="@dimen/bigger_text_size" />
+            <org.daystack.commons.views.MyTextView android:id="@+id/manage_speed_dial_label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:padding="@dimen/normal_margin" android:text="@string/speed_dial_label" android:textSize="@dimen/bigger_text_size" android:layout_marginStart="16dp" android:layout_marginEnd="16dp" android:alpha="0.8"/>
 
-            <org.daystack.commons.views.MyRecyclerView
-                android:id="@+id/speed_dial_list"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:clipToPadding="false"
-                android:scrollbars="none"
-                app:layoutManager="org.daystack.commons.views.MyLinearLayoutManager" />
+            <org.daystack.commons.views.MyRecyclerView android:id="@+id/speed_dial_list" android:layout_width="match_parent" android:layout_height="match_parent" android:clipToPadding="false" android:scrollbars="none" app:layoutManager="org.daystack.commons.views.MyLinearLayoutManager" android:layout_marginStart="16dp" android:layout_marginEnd="16dp" android:layout_marginTop="8dp" android:background="@drawable/ds_card_group" android:clipToOutline="true" android:outlineProvider="background" android:nestedScrollingEnabled="false"/>
 
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>

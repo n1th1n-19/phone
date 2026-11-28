@@ -506,7 +506,18 @@ class MainActivity : SimpleActivity() {
         binding.mainMenu.expandNow()
     }
 
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        // Coming back from Keypad through the Home button: show the call history, not a leftover Contacts page
+        showHomePage()
+    }
+
+    private fun showHomePage() {
+        binding.mainTabsHolder.getTabAt(positionOf(TAB_CALL_HISTORY))?.select()
+    }
+
     fun onHomeReselected() {
+        if (visibleTabs().getOrNull(binding.viewPager.currentItem) == TAB_CONTACTS) showHomePage()
         getCurrentFragment()?.scrollListToTop()
         binding.mainMenu.expandNow()
     }
