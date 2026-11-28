@@ -102,9 +102,11 @@ adb logcat -s AndroidRuntime
 - [ ] Scoped grep from CLAUDE.md prints nothing; merged manifest has no INTERNET
 
 ### Navigation
-- [ ] **Cold start opens on Recents**; Default tab setting changes it
-- [ ] Dial intents open Keypad with the number; missed-call notification opens Recents → Missed
-- [ ] Recents and Contacts switch; Keypad opens the keypad; selected tint and filled glyph correct; re-tap scrolls to top
+- [ ] Cold start opens on Home (call history)
+- [ ] Dial intents open Keypad with the number; missed-call notification opens Home with the Missed chip
+- [ ] Home and Keypad switch with no animation; selected pill and bold label correct; re-tap Home scrolls to top
+- [ ] View contacts opens the contact list; Back returns to Home
+- [ ] Filter chips All, Missed, Contacts, Unknown change the list; favourites row shows starred contacts
 - [ ] Large header collapses on scroll, expands at top; short lists stay expanded
 - [ ] System back and predictive back behave
 

@@ -205,6 +205,7 @@
 
             <RelativeLayout
                 android:id="@+id/settings_manage_tabs_holder"
+                android:visibility="gone"
                 style="@style/SettingsHolderTextViewOneLinerStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">
@@ -220,6 +221,7 @@
 
             <RelativeLayout
                 android:id="@+id/settings_default_tab_holder"
+                android:visibility="gone"
                 style="@style/SettingsHolderTextViewStyle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">

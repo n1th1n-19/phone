@@ -43,7 +43,7 @@ Each phase ends with an exit check. Commits stay small, one topic each.
 - Exit: scoped grep clean, installs beside Fossify, calls work.
 
 **P2 Commons restyle (in progress)**
-Done: tokens, Inter default font, font licenses, Mono default accent, round keypad, tabs Recents/Contacts/Keypad (no Favorites), large collapsing title. Next: inset-grouped rows, hairline on the tab bar, switch, alerts, sheets, edit mode, swipe helper, embedded keypad page.
+Done: tokens, Inter default font, font licenses, Mono default accent, round keypad, tabs Recents/Contacts/Keypad (no Favorites), large collapsing title. Next: keypad suggestions as cards, touch targets and accessible names, settings screens restyle, switch, alerts, sheets, swipe helper.
 - Tokens (alpha-first hex), Inter + Doto + Space Mono, icon set, large-title header, grouped rows, switch, alerts, sheets, action sheets, edit mode, `DsSwipeCallHelper`, `DsPrefs`, token contrast test.
 - Exit: every Fossify-derived screen looks restyled; contrast test passes.
 

@@ -8,7 +8,7 @@ Part of **daystack apps**, a suite of privacy-friendly Android apps (Phone, Mess
 
 ## What it will be
 
-- Bottom tab bar: Recents · Contacts · Keypad. Opens on Recents.
+- Home and Keypad in a bottom bar. Home has search, filter chips, favourites and the call history as cards; contacts open from there.
 - Round iOS-style keypad
 - Swipe a contact right to call, left to message (Samsung style)
 - Tall One UI header that keeps content in thumb reach
