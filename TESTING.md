@@ -104,7 +104,7 @@ adb logcat -s AndroidRuntime
 ### Navigation
 - [ ] **Cold start opens on Recents**; Default tab setting changes it
 - [ ] Dial intents open Keypad with the number; missed-call notification opens Recents → Missed
-- [ ] Four tabs switch; selected tint and filled glyph correct; re-tap scrolls to top
+- [ ] Recents and Contacts switch; Keypad opens the keypad; selected tint and filled glyph correct; re-tap scrolls to top
 - [ ] Large header collapses on scroll, expands at top; short lists stay expanded
 - [ ] System back and predictive back behave
 

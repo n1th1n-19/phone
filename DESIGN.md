@@ -224,9 +224,9 @@ One pattern for every list: centered `Title2` line, `Subhead` secondary explanat
 
 ### 4.1 Structure
 
-Bottom tabs, in order: **Favorites · Recents · Contacts · Keypad**.
+Bottom tabs, in order: **Recents · Contacts · Keypad**. There is no Favorites tab (decision 2026-11-29). Until the keypad is embedded as a page, the Keypad entry opens the keypad screen and the previous tab stays selected.
 
-**The app always opens on Recents.** Settings → General → Default tab can change this (Recents, Favorites, Contacts, Keypad or Last used); Recents is preselected. These entry points override the default for that launch only:
+**The app always opens on Recents.** Settings → General → Default tab can change this (Recents, Contacts or Last used); Recents is preselected. These entry points override the default for that launch only:
 
 - dial intents (`ACTION_DIAL`, `tel:` links, `ACTION_CALL_BUTTON`) → Keypad with the number filled
 - missed-call notification → Recents, Missed filter
@@ -237,10 +237,7 @@ Replaces Fossify's top ViewPager tabs and FAB dialpad. An exported activity that
 
 ### 4.2 Favorites
 
-- Header: "Favorites", actions "Edit" (left) and "+" (right).
-- Favorites are starred contacts. Rows: avatar, name (Body), label of the default number (Subhead secondary, e.g. "mobile"), trailing ⓘ.
-- Tap row = call the default number. A contact with several numbers and no default opens a number picker. ⓘ opens the contact and lets the user choose the default number.
-- Swipe = call/message. Edit = reorder handles + remove.
+Removed. The app has no Favorites tab. Starred contacts remain a contact property.
 
 ### 4.3 Recents
 

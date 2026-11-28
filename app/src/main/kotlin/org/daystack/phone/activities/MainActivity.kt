@@ -42,6 +42,7 @@ import org.daystack.phone.fragments.MyViewPagerFragment
 import org.daystack.phone.fragments.RecentsFragment
 import org.daystack.phone.helpers.OPEN_DIAL_PAD_AT_LAUNCH
 import org.daystack.phone.helpers.RecentsHelper
+import org.daystack.phone.helpers.TAB_KEYPAD
 import org.daystack.phone.helpers.tabsList
 import org.daystack.phone.models.Events
 import org.greenrobot.eventbus.EventBus
@@ -115,10 +116,6 @@ class MainActivity : SimpleActivity() {
         }
 
         updateMenuColors()
-        val properPrimaryColor = getProperPrimaryColor()
-        val dialpadIcon = resources.getColoredDrawableWithColor(R.drawable.ic_dialpad_vector, properPrimaryColor.getContrastColor())
-        binding.mainDialpadButton.setImageDrawable(dialpadIcon)
-
         updateTextColors(binding.mainHolder)
         setupTabColors()
 
@@ -332,18 +329,20 @@ class MainActivity : SimpleActivity() {
 
     private fun positionOf(tab: Int) = visibleTabs().indexOf(tab)
 
-    private fun getSelectedTabDrawableIds(): List<Int> = visibleTabs().map {
+    private fun tabsWithKeypad() = visibleTabs() + TAB_KEYPAD
+
+    private fun getSelectedTabDrawableIds(): List<Int> = tabsWithKeypad().map {
         when (it) {
             TAB_CONTACTS -> R.drawable.ic_person_vector
-            TAB_FAVORITES -> R.drawable.ic_star_vector
+            TAB_KEYPAD -> R.drawable.ic_dialpad_vector
             else -> R.drawable.ic_clock_filled_vector
         }
     }
 
-    private fun getDeselectedTabDrawableIds(): ArrayList<Int> = ArrayList(visibleTabs().map {
+    private fun getDeselectedTabDrawableIds(): ArrayList<Int> = ArrayList(tabsWithKeypad().map {
         when (it) {
             TAB_CONTACTS -> R.drawable.ic_person_outline_vector
-            TAB_FAVORITES -> R.drawable.ic_star_outline_vector
+            TAB_KEYPAD -> R.drawable.ic_dialpad_vector
             else -> R.drawable.ic_clock_vector
         }
     })
@@ -379,10 +378,6 @@ class MainActivity : SimpleActivity() {
             }, 100L)
         }
 
-        binding.mainDialpadButton.setOnClickListener {
-            launchDialpad()
-        }
-
         binding.viewPager.onGlobalLayout {
             refreshMenuItems()
         }
@@ -407,17 +402,30 @@ class MainActivity : SimpleActivity() {
             }
         }
 
+        binding.mainTabsHolder.newTab().setCustomView(R.layout.bottom_tablayout_item).apply {
+            customView?.findViewById<ImageView>(R.id.tab_item_icon)?.setImageDrawable(getTabIcon(TAB_KEYPAD))
+            customView?.findViewById<TextView>(R.id.tab_item_label)?.text = getTabLabel(TAB_KEYPAD)
+            AutofitHelper.create(customView?.findViewById(R.id.tab_item_label))
+            binding.mainTabsHolder.addTab(this)
+        }
+
         binding.mainTabsHolder.onTabSelectionChanged(
             tabUnselectedAction = {
                 updateBottomTabItemColors(it.customView, false, getDeselectedTabDrawableIds()[it.position])
             },
             tabSelectedAction = {
-                getCurrentFragment()?.onSearchQueryChanged(binding.mainMenu.getCurrentQuery())
-                binding.viewPager.currentItem = it.position
-                updateBottomTabItemColors(it.customView, true, getSelectedTabDrawableIds()[it.position])
+                if (it.position == visibleTabs().size) {
+                    // Keypad is an action, not a page: open it and keep the current page selected
+                    launchDialpad()
+                    binding.mainTabsHolder.getTabAt(binding.viewPager.currentItem)?.select()
+                } else {
+                    getCurrentFragment()?.onSearchQueryChanged(binding.mainMenu.getCurrentQuery())
+                    binding.viewPager.currentItem = it.position
+                    updateBottomTabItemColors(it.customView, true, getSelectedTabDrawableIds()[it.position])
 
-                if (it.position == positionOf(TAB_CALL_HISTORY)) {
-                    clearMissedCalls()
+                    if (it.position == positionOf(TAB_CALL_HISTORY)) {
+                        clearMissedCalls()
+                    }
                 }
             }
         )
@@ -430,7 +438,7 @@ class MainActivity : SimpleActivity() {
     private fun getTabIcon(tab: Int): Drawable {
         val drawableId = when (tab) {
             TAB_CONTACTS -> R.drawable.ic_person_vector
-            TAB_FAVORITES -> R.drawable.ic_star_vector
+            TAB_KEYPAD -> R.drawable.ic_dialpad_vector
             else -> R.drawable.ic_clock_vector
         }
 
@@ -440,7 +448,7 @@ class MainActivity : SimpleActivity() {
     private fun getTabLabel(tab: Int): String {
         val stringId = when (tab) {
             TAB_CONTACTS -> R.string.contacts_tab
-            TAB_FAVORITES -> R.string.favorites_tab
+            TAB_KEYPAD -> R.string.dialpad
             else -> R.string.call_history_tab
         }
 
