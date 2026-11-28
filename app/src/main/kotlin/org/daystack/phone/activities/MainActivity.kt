@@ -360,6 +360,8 @@ class MainActivity : SimpleActivity() {
                     it?.finishActMode()
                 }
                 refreshMenuItems()
+                attachHeaderToLists()
+                updateLargeTitle()
             }
         })
 
@@ -479,7 +481,22 @@ class MainActivity : SimpleActivity() {
         }
     }
 
+    private fun updateLargeTitle() {
+        val tab = visibleTabs().getOrNull(binding.viewPager.currentItem) ?: return
+        val title = getString(if (tab == TAB_CONTACTS) R.string.contacts_tab else R.string.call_history_tab)
+        binding.mainMenu.setLargeTitle(title)
+        getCurrentFragment()?.let { binding.mainMenu.onListScrolled(it.listScrollOffset()) }
+    }
+
+    private fun attachHeaderToLists() {
+        getAllFragments().forEach { fragment ->
+            fragment?.attachHeader(binding.mainMenu) { getCurrentFragment() === fragment }
+        }
+    }
+
     fun refreshFragments() {
+        attachHeaderToLists()
+        updateLargeTitle()
         cacheContacts()
         getContactsFragment()?.refreshItems()
         getFavoritesFragment()?.refreshItems()

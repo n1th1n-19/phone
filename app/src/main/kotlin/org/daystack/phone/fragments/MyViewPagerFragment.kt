@@ -9,7 +9,9 @@ import org.daystack.commons.extensions.getProperTextColor
 import org.daystack.commons.extensions.getTextSize
 import org.daystack.commons.helpers.SORT_BY_FIRST_NAME
 import org.daystack.commons.helpers.SORT_BY_SURNAME
+import androidx.recyclerview.widget.RecyclerView
 import org.daystack.commons.views.MyRecyclerView
+import org.daystack.commons.views.MySearchMenu
 import org.daystack.phone.activities.MainActivity
 import org.daystack.phone.activities.SimpleActivity
 import org.daystack.phone.adapters.ContactsAdapter
@@ -33,6 +35,33 @@ abstract class MyViewPagerFragment<BINDING : MyViewPagerFragment.InnerBinding>(c
             setupFragment()
             setupColors(activity.getProperTextColor(), activity.getProperPrimaryColor(), activity.getProperPrimaryColor())
         }
+    }
+
+    private var headerAttached = false
+
+    private fun listView(): MyRecyclerView? =
+        if (::innerBinding.isInitialized) innerBinding.fragmentList ?: innerBinding.recentsList else null
+
+    /** Absolute scroll offset of this page's list, used to size the large-title header. */
+    fun listScrollOffset(): Int = listView()?.computeVerticalScrollOffset() ?: 0
+
+    /** Makes the large-title header follow this page's list. Safe to call more than once. */
+    fun attachHeader(header: MySearchMenu, isCurrentPage: () -> Boolean) {
+        val list = listView() ?: return
+        if (headerAttached) return
+        headerAttached = true
+        list.addOnScrollListener(object : RecyclerView.OnScrollListener() {
+            override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
+                if (isCurrentPage()) header.onListScrolled(recyclerView.computeVerticalScrollOffset())
+            }
+
+            override fun onScrollStateChanged(recyclerView: RecyclerView, newState: Int) {
+                if (newState == RecyclerView.SCROLL_STATE_IDLE && isCurrentPage()) {
+                    val delta = header.snapDelta()
+                    if (delta != 0) recyclerView.smoothScrollBy(0, delta)
+                }
+            }
+        })
     }
 
     fun startNameWithSurnameChanged(startNameWithSurname: Boolean) {
