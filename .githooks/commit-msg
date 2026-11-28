@@ -1,0 +1,6 @@
+#!/bin/sh
+# Reject AI attribution in commit messages (CLAUDE.md rule 1).
+if grep -qiE 'co-authored-by|generated with|claude code|noreply@anthropic|🤖' "$1"; then
+  echo "commit-msg: AI attribution is not allowed (CLAUDE.md rule 1)." >&2
+  exit 1
+fi
