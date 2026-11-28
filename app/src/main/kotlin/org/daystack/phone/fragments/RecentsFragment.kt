@@ -40,6 +40,7 @@ class RecentsFragment(
     private var recentsAdapter: RecentCallsAdapter? = null
 
     private var searchQuery: String? = null
+    private var filter = FILTER_ALL
     private var recentsHelper = RecentsHelper(context)
 
     override fun onFinishInflate() {
@@ -83,6 +84,23 @@ class RecentsFragment(
             binding.recentsList.runAfterAnimations {
                 refreshCallLog(loadAll = true)
             }
+        }
+    }
+
+    /** Chip filter on Home: one of the FILTER_* values. Reloads the log. */
+    fun setFilter(newFilter: Int) {
+        if (filter == newFilter) return
+        filter = newFilter
+        refreshItems(invalidate = true)
+    }
+
+    private fun matchesFilter(call: RecentCall): Boolean {
+        val hasContact = call.name.isNotEmpty() && call.name != call.phoneNumber && !call.isUnknownNumber
+        return when (filter) {
+            FILTER_MISSED -> call.type == android.provider.CallLog.Calls.MISSED_TYPE
+            FILTER_CONTACTS -> hasContact
+            FILTER_UNKNOWN -> !hasContact
+            else -> true
         }
     }
 
@@ -229,7 +247,7 @@ class RecentsFragment(
                     calls = maybeFilterPrivateCalls(calls, privateContacts),
                     contacts = contacts,
                     privateContacts = privateContacts
-                )
+                ).filter { matchesFilter(it) }
 
                 callback(
                     groupCallsByDate(updatedCalls)
@@ -301,5 +319,12 @@ class RecentsFragment(
 
     private fun findContactByCall(recentCall: RecentCall): Contact? {
         return (activity as MainActivity).cachedContacts.find { it.name == recentCall.name && it.doesHavePhoneNumber(recentCall.phoneNumber) }
+    }
+
+    companion object {
+        const val FILTER_ALL = 0
+        const val FILTER_MISSED = 1
+        const val FILTER_CONTACTS = 2
+        const val FILTER_UNKNOWN = 3
     }
 }

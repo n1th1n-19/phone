@@ -94,4 +94,10 @@
     <string name="dialpad_backspace">Delete last digit</string>
     <string name="dialpad_number_field">Phone number</string>
     <string name="nav_home">Home</string>
+    <string name="filter_all">All</string>
+    <string name="filter_missed">Missed</string>
+    <string name="filter_unknown">Unknown</string>
+    <string name="favourites">Favourites</string>
+    <string name="favourites_toggle">Show or hide favourites</string>
+    <string name="view_contacts">View contacts</string>
 </resources>

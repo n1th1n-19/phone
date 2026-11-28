@@ -458,7 +458,7 @@ class RecentCallsAdapter(
             allowLongClick = refreshItemsListener != null && !call.isUnknownNumber
         ) { _, _ ->
             binding.apply {
-                root.setupViewBackground(activity)
+                root.setBackgroundResource(R.drawable.ds_card_row)
 
                 val currentFontSize = fontSize
                 itemRecentsHolder.isSelected = selectedKeys.contains(call.id)
@@ -602,7 +602,7 @@ class RecentCallsAdapter(
                 }
 
                 overflowMenuIcon.setOnClickListener {
-                    showPopupMenu(overflowMenuAnchor, call)
+                    itemClick(call)
                 }
             }
         }

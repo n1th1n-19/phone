@@ -4,6 +4,8 @@ import android.annotation.SuppressLint
 import android.app.Activity
 import android.content.Intent
 import android.content.pm.ShortcutInfo
+import android.content.res.ColorStateList
+import android.graphics.Color
 import android.content.res.Configuration
 import android.graphics.drawable.Drawable
 import android.graphics.drawable.Icon
@@ -29,6 +31,7 @@ import org.daystack.commons.models.RadioItem
 import org.daystack.commons.models.contacts.Contact
 import org.daystack.phone.BuildConfig
 import org.daystack.phone.R
+import org.daystack.phone.adapters.FavouritesRowAdapter
 import org.daystack.phone.adapters.ViewPagerAdapter
 import org.daystack.phone.databinding.ActivityMainBinding
 import org.daystack.phone.dialogs.ChangeSortingDialog
@@ -37,6 +40,7 @@ import org.daystack.phone.extensions.clearMissedCalls
 import org.daystack.phone.extensions.config
 import org.daystack.phone.extensions.handleFullScreenNotificationsPermission
 import org.daystack.phone.extensions.launchCreateNewContactIntent
+import org.daystack.phone.extensions.startCallWithConfirmationCheck
 import org.daystack.phone.fragments.ContactsFragment
 import org.daystack.phone.fragments.FavoritesFragment
 import org.daystack.phone.fragments.MyViewPagerFragment
@@ -60,6 +64,7 @@ class MainActivity : SimpleActivity() {
     private var storedFontSize = 0
     private var storedStartNameWithSurname = false
     var cachedContacts = ArrayList<Contact>()
+    private var favouritesAdapter: FavouritesRowAdapter? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -69,6 +74,7 @@ class MainActivity : SimpleActivity() {
         refreshMenuItems()
         setupEdgeToEdge(padBottomImeAndSystem = listOf(binding.mainBottomNav.root))
         setupBottomNav(binding.mainBottomNav.root, keypadSelected = false)
+        setupHomeHeader()
         // The pager sits above the tab bar, which is not part of the pager's own layout
         binding.mainBottomNav.root.addOnLayoutChangeListener { _, _, top, _, bottom, _, _, _, _ ->
             val barHeight = bottom - top
@@ -127,6 +133,7 @@ class MainActivity : SimpleActivity() {
         }
 
         updateMenuColors()
+        styleHomeHeader()
         updateTextColors(binding.mainHolder)
         setupTabColors()
 
@@ -190,6 +197,10 @@ class MainActivity : SimpleActivity() {
     override fun onBackPressedCompat(): Boolean {
         return if (binding.mainMenu.isSearchOpen) {
             binding.mainMenu.closeSearch()
+            true
+        } else if (visibleTabs().getOrNull(binding.viewPager.currentItem) == TAB_CONTACTS && TAB_CALL_HISTORY in visibleTabs()) {
+            // Contacts opens from Home, so Back returns there
+            binding.mainTabsHolder.getTabAt(positionOf(TAB_CALL_HISTORY))?.select()
             true
         } else {
             false
@@ -498,12 +509,77 @@ class MainActivity : SimpleActivity() {
 
     private fun updateLargeTitle() {
         val tab = visibleTabs().getOrNull(binding.viewPager.currentItem) ?: return
-        val title = getString(if (tab == TAB_CONTACTS) R.string.contacts_tab else R.string.call_history_tab)
-        binding.mainMenu.setLargeTitle(title)
+        binding.mainMenu.setLargeTitle(null)
+        // Chips and favourites belong to Home (call history); Contacts shows only the search pill
+        binding.mainHomeHeader.homeHeaderBlock.visibility =
+            if (tab == TAB_CALL_HISTORY) android.view.View.VISIBLE else android.view.View.GONE
         // The header is shared by all pages: reopen it when the new page is at the top of its list
         if (getCurrentFragment()?.listScrollOffset() == 0) {
             binding.mainMenu.expandNow()
         }
+    }
+
+    private fun setupHomeHeader() {
+        val header = binding.mainHomeHeader
+        val filters = mapOf(
+            header.chipAll.id to RecentsFragment.FILTER_ALL,
+            header.chipMissed.id to RecentsFragment.FILTER_MISSED,
+            header.chipContacts.id to RecentsFragment.FILTER_CONTACTS,
+            header.chipUnknown.id to RecentsFragment.FILTER_UNKNOWN
+        )
+        header.homeChips.setOnCheckedStateChangeListener { _, checkedIds ->
+            getRecentsFragment()?.setFilter(filters[checkedIds.firstOrNull()] ?: RecentsFragment.FILTER_ALL)
+        }
+        header.viewContactsButton.setOnClickListener {
+            binding.mainTabsHolder.getTabAt(positionOf(TAB_CONTACTS))?.select()
+        }
+        header.favouritesToggle.setOnClickListener {
+            val show = header.favouritesList.visibility != android.view.View.VISIBLE
+            header.favouritesList.visibility = if (show) android.view.View.VISIBLE else android.view.View.GONE
+            header.favouritesChevron.setImageResource(
+                if (show) R.drawable.ic_chevron_up_vector else R.drawable.ic_chevron_down_vector
+            )
+            styleHomeHeader()
+        }
+        favouritesAdapter = FavouritesRowAdapter(emptyList(), getProperTextColor()) { contact ->
+            val number = (contact.phoneNumbers.firstOrNull { it.isPrimary } ?: contact.phoneNumbers.firstOrNull())?.value
+            if (number != null) startCallWithConfirmationCheck(number, contact.getNameToDisplay())
+        }
+        header.favouritesList.adapter = favouritesAdapter
+        binding.mainMenu.updateHintText(getString(org.daystack.commons.R.string.search_contacts))
+        styleHomeHeader()
+    }
+
+    private fun styleHomeHeader() {
+        val header = binding.mainHomeHeader
+        val label = getColor(org.daystack.commons.R.color.ds_label)
+        val selectedFill = getColor(org.daystack.commons.R.color.ds_bg_card_pressed)
+        val stroke = getColor(org.daystack.commons.R.color.ds_separator)
+        val checked = intArrayOf(android.R.attr.state_checked)
+        listOf(header.chipAll, header.chipMissed, header.chipContacts, header.chipUnknown).forEach { chip ->
+            chip.chipBackgroundColor = ColorStateList(arrayOf(checked, intArrayOf()), intArrayOf(selectedFill, Color.TRANSPARENT))
+            chip.chipStrokeColor = ColorStateList(arrayOf(checked, intArrayOf()), intArrayOf(Color.TRANSPARENT, stroke))
+            chip.chipStrokeWidth = resources.displayMetrics.density
+            chip.setTextColor(label)
+            chip.checkedIconTint = ColorStateList.valueOf(label)
+        }
+        header.favouritesTitle.setTextColor(label)
+        header.favouritesChevron.applyColorFilter(label)
+        header.viewContactsButton.backgroundTintList = ColorStateList.valueOf(selectedFill)
+        header.viewContactsButton.setTextColor(label)
+    }
+
+    private fun updateFavourites() {
+        val header = binding.mainHomeHeader
+        val favourites = cachedContacts
+            .filter { it.starred == 1 && it.phoneNumbers.isNotEmpty() }
+            .sortedBy { it.getNameToDisplay().lowercase() }
+        val hasFavourites = favourites.isNotEmpty()
+        favouritesAdapter?.update(favourites, getProperTextColor())
+        header.favouritesTitle.visibility = if (hasFavourites) android.view.View.VISIBLE else android.view.View.GONE
+        header.favouritesChevron.visibility = if (hasFavourites) android.view.View.VISIBLE else android.view.View.GONE
+        header.favouritesToggle.isEnabled = hasFavourites
+        if (!hasFavourites) header.favouritesList.visibility = android.view.View.GONE
     }
 
     fun refreshFragments() {
@@ -618,6 +694,7 @@ class MainActivity : SimpleActivity() {
                 cachedContacts.addAll(contacts)
             } catch (ignored: Exception) {
             }
+            runOnUiThread { updateFavourites() }
         }
     }
 
