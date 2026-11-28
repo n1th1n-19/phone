@@ -84,6 +84,7 @@
 
         <org.daystack.commons.views.MyEditText
             android:id="@+id/dialpad_input"
+            android:contentDescription="@string/dialpad_number_field"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="64dp"
@@ -98,6 +99,7 @@
 
         <ImageView
             android:id="@+id/dialpad_clear_char"
+            android:contentDescription="@string/dialpad_backspace"
             android:layout_width="@dimen/normal_icon_size"
             android:layout_height="0dp"
             android:layout_marginEnd="@dimen/activity_margin"
