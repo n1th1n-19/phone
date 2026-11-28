@@ -11,6 +11,7 @@ import android.graphics.drawable.LayerDrawable
 import android.os.Bundle
 import android.os.Handler
 import android.provider.Settings
+import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
@@ -67,6 +68,15 @@ class MainActivity : SimpleActivity() {
         setupOptionsMenu()
         refreshMenuItems()
         setupEdgeToEdge(padBottomImeAndSystem = listOf(binding.mainTabsHolder))
+        // The pager sits above the tab bar, which is not part of the pager's own layout
+        binding.mainTabsHolder.addOnLayoutChangeListener { _, _, top, _, bottom, _, _, _, _ ->
+            val barHeight = bottom - top
+            val params = binding.mainHolder.layoutParams as ViewGroup.MarginLayoutParams
+            if (params.bottomMargin != barHeight) {
+                params.bottomMargin = barHeight
+                binding.mainHolder.layoutParams = params
+            }
+        }
 
         EventBus.getDefault().register(this)
         launchedDialer = savedInstanceState?.getBoolean(OPEN_DIAL_PAD_AT_LAUNCH) ?: false
@@ -360,7 +370,6 @@ class MainActivity : SimpleActivity() {
                     it?.finishActMode()
                 }
                 refreshMenuItems()
-                attachHeaderToLists()
                 updateLargeTitle()
             }
         })
@@ -485,17 +494,13 @@ class MainActivity : SimpleActivity() {
         val tab = visibleTabs().getOrNull(binding.viewPager.currentItem) ?: return
         val title = getString(if (tab == TAB_CONTACTS) R.string.contacts_tab else R.string.call_history_tab)
         binding.mainMenu.setLargeTitle(title)
-        getCurrentFragment()?.let { binding.mainMenu.onListScrolled(it.listScrollOffset()) }
-    }
-
-    private fun attachHeaderToLists() {
-        getAllFragments().forEach { fragment ->
-            fragment?.attachHeader(binding.mainMenu) { getCurrentFragment() === fragment }
+        // The header is shared by all pages: reopen it when the new page is at the top of its list
+        if (getCurrentFragment()?.listScrollOffset() == 0) {
+            binding.mainMenu.expandNow()
         }
     }
 
     fun refreshFragments() {
-        attachHeaderToLists()
         updateLargeTitle()
         cacheContacts()
         getContactsFragment()?.refreshItems()
