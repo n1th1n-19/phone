@@ -21,8 +21,8 @@ Rules for AI coding agents (Claude Code and others) in this repo.
 ## Build and test
 
 - JDK 21 (not 25; AGP doesn't support it). `ANDROID_HOME=~/Android/Sdk`.
-- Build: `./gradlew assembleDebug` (check flavor names in `app/build.gradle.kts`, Fossify uses product flavors).
-- Install: `adb install -r app/build/outputs/apk/.../*.apk`
+- Build: `./gradlew assembleDebug`. There are no product flavors. The debug package is `org.daystack.phone.debug`.
+- Install: `adb install -r app/build/outputs/apk/debug/*.apk`
 - Test flow: [TESTING.md](TESTING.md). Prefer the mobile-agent-testers plugin; fall back to adb.
 - After any rebrand change this must print nothing except credit lines (see [REBRAND.md](REBRAND.md)): `grep -rIin fossify . --exclude-dir=.git --exclude-dir=build --exclude-dir=.gradle --exclude='*.md'`
 - Edge cases: [EDGE_CASES.md](EDGE_CASES.md). Features and settings: [FEATURES.md](FEATURES.md).

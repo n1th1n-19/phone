@@ -32,14 +32,14 @@ Phone builds against `../commons`, so the build command clones commons next to i
 
 ```sh
 gh workflow run agent-testers.yml \
-  -f source_repo=n1th1n-19/phone -f app_id=org.daystack.phone \
+  -f source_repo=n1th1n-19/phone -f app_id=org.daystack.phone.debug \
   -f android_personas=anna,layla,malik -f ios_personas=none \
   -f brief=briefs/phone-recents.md \
   -f android_build='<clone commons; ./gradlew assembleDebug>' -f apk_path='<path to apk>'
 bash scripts/collect.sh <run id>
 ```
 
-Check the real applicationId first: a debug suffix changes `app_id`.
+The debug build's applicationId is `org.daystack.phone.debug`, so pass that as `app_id`.
 
 ### Briefs (kept in the testers repo, `briefs/`)
 
@@ -86,7 +86,7 @@ Set as default phone app (role `ROLE_DIALER`). Install with `adb install -r <apk
 Manual fallback:
 
 ```sh
-adb shell am start -n org.daystack.phone/.activities.MainActivity   # check applicationId suffix first
+adb shell am start -n org.daystack.phone.debug/org.daystack.phone.activities.MainActivity
 adb exec-out screencap -p > shot.png
 adb shell input swipe 200 800 800 800 300    # inside a row, away from screen edges
 adb logcat -s AndroidRuntime

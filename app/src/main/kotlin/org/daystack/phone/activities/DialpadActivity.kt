@@ -22,7 +22,6 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.daystack.commons.extensions.applyColorFilter
 import org.daystack.commons.extensions.beVisibleIf
-import org.daystack.commons.extensions.checkAppSideloading
 import org.daystack.commons.extensions.getColorStateList
 import org.daystack.commons.extensions.getColoredDrawableWithColor
 import org.daystack.commons.extensions.getContrastColor
@@ -100,10 +99,6 @@ class DialpadActivity : SimpleActivity() {
                 padBottomImeAndSystem = listOf(dialpadList, dialpadHolder)
             )
             setupMaterialScrollListener(binding.dialpadList, binding.dialpadAppbar)
-        }
-
-        if (checkAppSideloading()) {
-            return
         }
 
         binding.dialpadWrapper.apply {
