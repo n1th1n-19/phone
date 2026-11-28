@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Keypad key size follows the available height so 4 rows plus the call button always fit.
-     78dp is the design size (DESIGN.md 4.5); smaller screens and landscape step down. -->
+<!-- Key text is in dp on purpose: scaled text clipped inside fixed-height keys. Keypad key size follows the available height so 4 rows plus the call button always fit.
+     tall screens use 62dp keys (DESIGN.md 4.4); smaller screens and landscape step down. -->
 <resources>
-    <dimen name="ds_keypad_key">48dp</dimen>
+    <dimen name="ds_keypad_key">52dp</dimen>
     <dimen name="ds_keypad_radius">24dp</dimen>
     <dimen name="ds_keypad_gap_h">3dp</dimen>
     <dimen name="ds_keypad_gap_v">3dp</dimen>
-    <dimen name="ds_keypad_digit">24sp</dimen>
-    <dimen name="ds_keypad_letters">10sp</dimen>
+    <dimen name="ds_keypad_digit">22dp</dimen>
+    <dimen name="ds_keypad_letters">9dp</dimen>
     <dimen name="dialpad_button_size">@dimen/ds_keypad_key</dimen>
 </resources>

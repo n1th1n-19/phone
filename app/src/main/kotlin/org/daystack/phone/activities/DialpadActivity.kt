@@ -96,7 +96,7 @@ class DialpadActivity : SimpleActivity() {
 
         binding.apply {
             setupEdgeToEdge(
-                padTopSystem = listOf(dialpadList),
+                padTopSystem = listOf(dialpadList, dialpadPlaceholder),
                 padBottomImeAndSystem = listOf(dialpadBottomNav.root)
             )
             setupBottomNav(dialpadBottomNav.root, keypadSelected = true)

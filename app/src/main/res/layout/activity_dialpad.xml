@@ -124,6 +124,7 @@
                 android:layout_marginTop="8dp"
                 android:minWidth="168dp"
                 android:text="@string/call"
+                android:textColor="@color/ds_on_green"
                 android:textSize="16sp"
                 app:backgroundTint="@color/ds_green"
                 app:cornerRadius="28dp"

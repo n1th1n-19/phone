@@ -4,6 +4,6 @@
     <dimen name="ds_keypad_radius">28dp</dimen>
     <dimen name="ds_keypad_gap_h">3dp</dimen>
     <dimen name="ds_keypad_gap_v">3dp</dimen>
-    <dimen name="ds_keypad_digit">28sp</dimen>
-    <dimen name="ds_keypad_letters">11sp</dimen>
+    <dimen name="ds_keypad_digit">26dp</dimen>
+    <dimen name="ds_keypad_letters">10dp</dimen>
 </resources>
