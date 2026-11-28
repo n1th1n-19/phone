@@ -35,20 +35,12 @@ class ViewPagerAdapter(val activity: SimpleActivity) : PagerAdapter() {
     override fun isViewFromObject(view: View, item: Any) = view == item
 
     private fun getFragment(position: Int): Int {
-        val showTabs = activity.config.showTabs
-        val fragments = arrayListOf<Int>()
-        if (showTabs and TAB_CONTACTS > 0) {
-            fragments.add(R.layout.fragment_contacts)
+        val visible = tabsList.filter { it and activity.config.showTabs != 0 }
+        val tab = visible.getOrNull(position) ?: visible.last()
+        return when (tab) {
+            TAB_CONTACTS -> R.layout.fragment_contacts
+            TAB_FAVORITES -> R.layout.fragment_favorites
+            else -> R.layout.fragment_recents
         }
-
-        if (showTabs and TAB_FAVORITES > 0) {
-            fragments.add(R.layout.fragment_favorites)
-        }
-
-        if (showTabs and TAB_CALL_HISTORY > 0) {
-            fragments.add(R.layout.fragment_recents)
-        }
-
-        return if (position < fragments.size) fragments[position] else fragments.last()
     }
 }

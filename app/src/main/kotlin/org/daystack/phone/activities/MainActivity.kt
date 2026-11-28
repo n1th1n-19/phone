@@ -328,43 +328,25 @@ class MainActivity : SimpleActivity() {
 
     private fun getInactiveTabIndexes(activeIndex: Int) = (0 until binding.mainTabsHolder.tabCount).filter { it != activeIndex }
 
-    private fun getSelectedTabDrawableIds(): List<Int> {
-        val showTabs = config.showTabs
-        val icons = mutableListOf<Int>()
+    private fun visibleTabs() = tabsList.filter { config.showTabs and it != 0 }
 
-        if (showTabs and TAB_CONTACTS != 0) {
-            icons.add(R.drawable.ic_person_vector)
+    private fun positionOf(tab: Int) = visibleTabs().indexOf(tab)
+
+    private fun getSelectedTabDrawableIds(): List<Int> = visibleTabs().map {
+        when (it) {
+            TAB_CONTACTS -> R.drawable.ic_person_vector
+            TAB_FAVORITES -> R.drawable.ic_star_vector
+            else -> R.drawable.ic_clock_filled_vector
         }
-
-        if (showTabs and TAB_FAVORITES != 0) {
-            icons.add(R.drawable.ic_star_vector)
-        }
-
-        if (showTabs and TAB_CALL_HISTORY != 0) {
-            icons.add(R.drawable.ic_clock_filled_vector)
-        }
-
-        return icons
     }
 
-    private fun getDeselectedTabDrawableIds(): ArrayList<Int> {
-        val showTabs = config.showTabs
-        val icons = ArrayList<Int>()
-
-        if (showTabs and TAB_CONTACTS != 0) {
-            icons.add(R.drawable.ic_person_outline_vector)
+    private fun getDeselectedTabDrawableIds(): ArrayList<Int> = ArrayList(visibleTabs().map {
+        when (it) {
+            TAB_CONTACTS -> R.drawable.ic_person_outline_vector
+            TAB_FAVORITES -> R.drawable.ic_star_outline_vector
+            else -> R.drawable.ic_clock_vector
         }
-
-        if (showTabs and TAB_FAVORITES != 0) {
-            icons.add(R.drawable.ic_star_outline_vector)
-        }
-
-        if (showTabs and TAB_CALL_HISTORY != 0) {
-            icons.add(R.drawable.ic_clock_vector)
-        }
-
-        return icons
-    }
+    })
 
     private fun initFragments() {
         binding.viewPager.offscreenPageLimit = 2
@@ -389,7 +371,7 @@ class MainActivity : SimpleActivity() {
 
                 // open the Recents tab if we got here by clicking a missed call notification
                 if (intent.action == Intent.ACTION_VIEW && config.showTabs and TAB_CALL_HISTORY > 0) {
-                    wantedTab = binding.mainTabsHolder.tabCount - 1
+                    wantedTab = positionOf(TAB_CALL_HISTORY)
                 }
 
                 binding.mainTabsHolder.getTabAt(wantedTab)?.select()
@@ -414,11 +396,11 @@ class MainActivity : SimpleActivity() {
     private fun setupTabs() {
         binding.viewPager.adapter = null
         binding.mainTabsHolder.removeAllTabs()
-        tabsList.forEachIndexed { index, value ->
+        tabsList.forEach { value ->
             if (config.showTabs and value != 0) {
                 binding.mainTabsHolder.newTab().setCustomView(R.layout.bottom_tablayout_item).apply {
-                    customView?.findViewById<ImageView>(R.id.tab_item_icon)?.setImageDrawable(getTabIcon(index))
-                    customView?.findViewById<TextView>(R.id.tab_item_label)?.text = getTabLabel(index)
+                    customView?.findViewById<ImageView>(R.id.tab_item_icon)?.setImageDrawable(getTabIcon(value))
+                    customView?.findViewById<TextView>(R.id.tab_item_label)?.text = getTabLabel(value)
                     AutofitHelper.create(customView?.findViewById(R.id.tab_item_label))
                     binding.mainTabsHolder.addTab(this)
                 }
@@ -434,8 +416,7 @@ class MainActivity : SimpleActivity() {
                 binding.viewPager.currentItem = it.position
                 updateBottomTabItemColors(it.customView, true, getSelectedTabDrawableIds()[it.position])
 
-                val lastPosition = binding.mainTabsHolder.tabCount - 1
-                if (it.position == lastPosition && config.showTabs and TAB_CALL_HISTORY > 0) {
+                if (it.position == positionOf(TAB_CALL_HISTORY)) {
                     clearMissedCalls()
                 }
             }
@@ -446,20 +427,20 @@ class MainActivity : SimpleActivity() {
         storedStartNameWithSurname = config.startNameWithSurname
     }
 
-    private fun getTabIcon(position: Int): Drawable {
-        val drawableId = when (position) {
-            0 -> R.drawable.ic_person_vector
-            1 -> R.drawable.ic_star_vector
+    private fun getTabIcon(tab: Int): Drawable {
+        val drawableId = when (tab) {
+            TAB_CONTACTS -> R.drawable.ic_person_vector
+            TAB_FAVORITES -> R.drawable.ic_star_vector
             else -> R.drawable.ic_clock_vector
         }
 
         return resources.getColoredDrawableWithColor(drawableId, getProperTextColor())
     }
 
-    private fun getTabLabel(position: Int): String {
-        val stringId = when (position) {
-            0 -> R.string.contacts_tab
-            1 -> R.string.favorites_tab
+    private fun getTabLabel(tab: Int): String {
+        val stringId = when (tab) {
+            TAB_CONTACTS -> R.string.contacts_tab
+            TAB_FAVORITES -> R.string.favorites_tab
             else -> R.string.call_history_tab
         }
 
@@ -474,7 +455,7 @@ class MainActivity : SimpleActivity() {
         binding.apply {
             if (viewPager.adapter == null) {
                 viewPager.adapter = ViewPagerAdapter(this@MainActivity)
-                viewPager.currentItem = if (openLastTab) config.lastUsedViewPagerPage else getDefaultTab()
+                viewPager.currentItem = getDefaultTab()
                 viewPager.onGlobalLayout {
                     refreshFragments()
                 }
@@ -498,19 +479,15 @@ class MainActivity : SimpleActivity() {
     }
 
     private fun getAllFragments(): ArrayList<MyViewPagerFragment<*>?> {
-        val showTabs = config.showTabs
         val fragments = arrayListOf<MyViewPagerFragment<*>?>()
-
-        if (showTabs and TAB_CONTACTS > 0) {
-            fragments.add(getContactsFragment())
-        }
-
-        if (showTabs and TAB_FAVORITES > 0) {
-            fragments.add(getFavoritesFragment())
-        }
-
-        if (showTabs and TAB_CALL_HISTORY > 0) {
-            fragments.add(getRecentsFragment())
+        visibleTabs().forEach {
+            fragments.add(
+                when (it) {
+                    TAB_CONTACTS -> getContactsFragment()
+                    TAB_FAVORITES -> getFavoritesFragment()
+                    else -> getRecentsFragment()
+                }
+            )
         }
 
         return fragments
@@ -525,30 +502,10 @@ class MainActivity : SimpleActivity() {
     private fun getRecentsFragment(): RecentsFragment? = findViewById(R.id.recents_fragment)
 
     private fun getDefaultTab(): Int {
-        val showTabsMask = config.showTabs
+        val visible = visibleTabs()
         return when (config.defaultTab) {
-            TAB_LAST_USED -> if (config.lastUsedViewPagerPage < binding.mainTabsHolder.tabCount) config.lastUsedViewPagerPage else 0
-            TAB_CONTACTS -> 0
-            TAB_FAVORITES -> if (showTabsMask and TAB_CONTACTS > 0) 1 else 0
-            else -> {
-                if (showTabsMask and TAB_CALL_HISTORY > 0) {
-                    if (showTabsMask and TAB_CONTACTS > 0) {
-                        if (showTabsMask and TAB_FAVORITES > 0) {
-                            2
-                        } else {
-                            1
-                        }
-                    } else {
-                        if (showTabsMask and TAB_FAVORITES > 0) {
-                            1
-                        } else {
-                            0
-                        }
-                    }
-                } else {
-                    0
-                }
-            }
+            TAB_LAST_USED -> if (config.lastUsedViewPagerPage < visible.size) config.lastUsedViewPagerPage else 0
+            else -> visible.indexOf(config.defaultTab).coerceAtLeast(0)
         }
     }
 

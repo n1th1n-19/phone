@@ -22,7 +22,8 @@ const val ALWAYS_SHOW_FULLSCREEN = "always_show_fullscreen"
 
 const val ALL_TABS_MASK = TAB_CONTACTS or TAB_FAVORITES or TAB_CALL_HISTORY
 
-val tabsList = arrayListOf(TAB_CONTACTS, TAB_FAVORITES, TAB_CALL_HISTORY)
+// Order of the bottom tabs, left to right. Positions are never hard-coded: use visibleTabs().
+val tabsList = arrayListOf(TAB_FAVORITES, TAB_CALL_HISTORY, TAB_CONTACTS)
 
 private const val PATH = "org.daystack.phone.action."
 const val ACCEPT_CALL = PATH + "ACCEPT_CALL"
