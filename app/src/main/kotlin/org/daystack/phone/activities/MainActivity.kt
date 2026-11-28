@@ -570,6 +570,7 @@ class MainActivity : SimpleActivity() {
     }
 
     private fun updateFavourites() {
+        if (isDestroyed || isFinishing) return
         val header = binding.mainHomeHeader
         val favourites = cachedContacts
             .filter { it.starred == 1 && it.phoneNumbers.isNotEmpty() }
