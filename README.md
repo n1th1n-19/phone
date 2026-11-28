@@ -1,22 +1,31 @@
 # daystack Phone
 
-An Android dialer with an iOS-style look, Samsung One UI reachability and Google Material You colors.
+An Android dialer with a calm, modern look: a Home screen with search, filters and favourites, and a pill-key keypad.
 
 Part of **daystack apps**, a suite of privacy-friendly Android apps (Phone, Messages, Contacts, Notes, Gallery, Files, Calendar) that share one design system.
 
-> **Status:** planning. This repo holds the design and plan docs only. No app code yet.
+> **Status:** early release (0.1.0). The app builds and runs; many planned features are still open, see [ROADMAP.md](ROADMAP.md) and [FEATURES.md](FEATURES.md).
 
-## What it will be
+## What it is
 
-- Home and Keypad in a bottom bar. Home has search, filter chips, favourites and the call history as cards; contacts open from there.
-- Round iOS-style keypad
-- Swipe a contact right to call, left to message (Samsung style)
-- Tall One UI header that keeps content in thumb reach
-- Accent color from your wallpaper (Material You), or a calm monochrome look with one red signal and dot-matrix numbers
-- Different ringtone and notification sound for a single contact or a group
-- Block list, quick replies, reminders, smart dial and many settings
-- Rounded, filled icons and the Inter typeface
+- **Home**: search, filter chips (All, Missed, Contacts, Unknown), favourites row, call history as cards grouped by day
+- **Keypad**: suggested contacts, pill keys, green Call button
+- **Contacts** open from "View contacts"
+- Monochrome look with Inter, light and dark; Material You available as an accent
 - No ads, no trackers, no internet permission
+
+Planned: swipe actions, per-contact ringtones, quick replies, reminders and more. See [FEATURES.md](FEATURES.md).
+
+## Build
+
+Needs JDK 21 and the Android SDK. The shared library lives next to this repo:
+
+```sh
+git clone https://github.com/n1th1n-19/commons ../commons
+./gradlew assembleDebug        # app/build/outputs/apk/debug/
+```
+
+Releases are built from tags, see [RELEASING.md](RELEASING.md).
 
 ## Docs
 
@@ -30,6 +39,7 @@ Part of **daystack apps**, a suite of privacy-friendly Android apps (Phone, Mess
 | [ROADMAP.md](ROADMAP.md) | Phases and app order |
 | [TESTING.md](TESTING.md) | How each build gets tested |
 | [CLAUDE.md](CLAUDE.md) | Rules for AI coding agents working in this repo |
+| [RELEASING.md](RELEASING.md) | How releases are built and signed |
 | [CREDITS.md](CREDITS.md) | Credits and license |
 
 ## Credits
