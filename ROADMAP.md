@@ -68,7 +68,7 @@ Done: tokens, Inter default font, font licenses, Mono default accent, round keyp
 - Block list upgrades, launcher shortcuts, Recents search, call notes and tags, customization menu ([FEATURES.md](FEATURES.md)).
 - Exit: each feature's checks pass.
 
-**P8 Hardening and release**
+**P8 Hardening and release (0.1.0 released 2026-11-29)**
 - Full edge matrix (API 26/31/34/36, font 2.0, RTL, gesture and 3-button nav, tablet), baseline profile, cold start < 1s, release signing key outside the repo, release checklist, a week as the daily phone.
 - Exit: [TESTING.md](TESTING.md) checklist passes.
 

@@ -17,6 +17,10 @@ gh secret set SIGNING_KEY_PASSWORD -R n1th1n-19/phone      # same value for a PK
 
 Back the `.jks` file and its password up somewhere private. Without the secrets the workflow still runs and keeps an unsigned APK as an artifact.
 
+## Release history
+
+- **0.1.0**: built and signed on the maintainer's machine with the key above, then published with `gh release create`. The workflow was run without secrets, so it kept an unsigned APK as an artifact. Set the secrets once to let CI sign and publish.
+
 ## Each release
 
 1. Set `VERSION_NAME` and `VERSION_CODE` in `gradle.properties` (the code must go up every release).
