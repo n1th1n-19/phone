@@ -230,10 +230,16 @@ class MainActivity : SimpleActivity() {
             toggleHideOnScroll(false)
             setupMenu()
 
+            // While searching, chips and favourites make way so the results have the room
+            onSearchOpenListener = {
+                this@MainActivity.binding.mainHomeHeader.homeHeaderBlock.visibility = android.view.View.GONE
+            }
+
             onSearchClosedListener = {
                 getAllFragments().forEach {
                     it?.onSearchQueryChanged("")
                 }
+                updateLargeTitle()
             }
 
             onSearchTextChangedListener = { text ->
