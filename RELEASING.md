@@ -23,6 +23,7 @@ Back the `.jks` file and its password up somewhere private. Without the secrets 
 - **0.2.0**: same flow as 0.1.0 (signed locally, published with `gh release create`).
 - **0.2.1**: hotfix for the black screen in 0.2.0, same flow.
 - **0.2.2**: swipe overlay instead of a sliding card.
+- **0.3.0**: rearrangeable in-call buttons, spring swipe, new incoming call screen.
 
 ## Each release
 
