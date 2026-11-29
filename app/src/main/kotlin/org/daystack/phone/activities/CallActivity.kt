@@ -640,7 +640,7 @@ class CallActivity : SimpleActivity() {
         val contact = callContact ?: return@apply
         val call = CallManager.getPrimaryCall()
         val failed = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R &&
-            call?.details?.callerNumberVerificationStatus == Call.Details.VERIFICATION_STATUS_FAILED
+            call?.details?.callerNumberVerificationStatus == android.telecom.Connection.VERIFICATION_STATUS_FAILED
         val marked = config.isSpam(contact.number)
         val isSpam = marked || failed
         spamBanner.beVisibleIf(isSpam)

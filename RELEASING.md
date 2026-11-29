@@ -20,6 +20,7 @@ Back the `.jks` file and its password up somewhere private. Without the secrets 
 ## Release history
 
 - **0.1.0**: built and signed on the maintainer's machine with the key above, then published with `gh release create`. The workflow was run without secrets, so it kept an unsigned APK as an artifact. Set the secrets once to let CI sign and publish.
+- **0.2.0**: same flow as 0.1.0 (signed locally, published with `gh release create`).
 
 ## Each release
 
