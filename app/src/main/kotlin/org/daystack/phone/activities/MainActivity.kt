@@ -599,6 +599,7 @@ class MainActivity : SimpleActivity() {
         val header = binding.mainHomeHeader
         val favourites = cachedContacts
             .filter { it.starred == 1 && it.phoneNumbers.isNotEmpty() }
+            .distinctBy { c -> c.phoneNumbers.first().normalizedNumber.filter(Char::isDigit).takeLast(10) }
             .sortedBy { it.getNameToDisplay().lowercase() }
         val hasFavourites = favourites.isNotEmpty()
         favouritesAdapter?.update(favourites, getProperTextColor())
