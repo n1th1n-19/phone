@@ -30,7 +30,9 @@ class CallCardSwipe(
     private val iconInset = (activity.resources.displayMetrics.density * 24).toInt()
     private val green = ContextCompat.getColor(activity, org.daystack.commons.R.color.ds_green)
     private val blue = ContextCompat.getColor(activity, org.daystack.commons.R.color.ds_blue_msg)
-    private var crossed = false
+    private var armed = false
+    private var armedRight = true
+    private var armedCall: RecentCall? = null
 
     private fun callAt(vh: RecyclerView.ViewHolder): RecentCall? =
         adapter()?.currentList?.getOrNull(vh.bindingAdapterPosition) as? RecentCall
@@ -49,28 +51,33 @@ class CallCardSwipe(
 
     override fun onMove(rv: RecyclerView, vh: RecyclerView.ViewHolder, target: RecyclerView.ViewHolder) = false
 
-    override fun getSwipeThreshold(vh: RecyclerView.ViewHolder) = 0.4f
+    // Never reached: the action fires on release (see onChildDrawOver) so the card is never swiped away.
+    override fun getSwipeThreshold(vh: RecyclerView.ViewHolder) = 10f
 
-    override fun onSwiped(vh: RecyclerView.ViewHolder, direction: Int) {
-        val call = callAt(vh)
-        val position = vh.bindingAdapterPosition
-        // Put the card back before the other app opens; nothing is removed.
-        adapter()?.notifyItemChanged(position)
-        if (call != null) {
-            SwipeActions.perform(activity, actionFor(direction), call.phoneNumber, call.name)
-        }
-    }
+    override fun onSwiped(vh: RecyclerView.ViewHolder, direction: Int) {}
 
+    // The card itself stays put; the colour is drawn over it.
     override fun onChildDraw(
+        c: Canvas, rv: RecyclerView, vh: RecyclerView.ViewHolder,
+        dX: Float, dY: Float, actionState: Int, isCurrentlyActive: Boolean
+    ) = super.onChildDraw(c, rv, vh, 0f, dY, actionState, isCurrentlyActive)
+
+    override fun onChildDrawOver(
         c: Canvas, rv: RecyclerView, vh: RecyclerView.ViewHolder,
         dX: Float, dY: Float, actionState: Int, isCurrentlyActive: Boolean
     ) {
         val v = vh.itemView
+        val right = dX > 0
         if (dX != 0f) {
             val progress = min(1f, abs(dX) / (v.width * 0.4f))
-            val right = dX > 0
+            val filled = progress * v.width
+            val card = RectF(v.left.toFloat(), v.top.toFloat(), v.right.toFloat(), v.bottom.toFloat())
             paint.color = if (right) green else blue
-            c.drawRoundRect(RectF(v.left.toFloat(), v.top.toFloat(), v.right.toFloat(), v.bottom.toFloat()), radius, radius, paint)
+            c.save()
+            if (right) c.clipRect(card.left, card.top, card.left + filled, card.bottom)
+            else c.clipRect(card.right - filled, card.top, card.right, card.bottom)
+            c.drawRoundRect(card, radius, radius, paint)
+            c.restore()
 
             val action = actionFor(if (right) ItemTouchHelper.RIGHT else ItemTouchHelper.LEFT)
             val icon = ContextCompat.getDrawable(
@@ -86,13 +93,22 @@ class CallCardSwipe(
                 it.draw(c)
             }
 
-            if (isCurrentlyActive && progress >= 1f && !crossed) {
-                crossed = true
-                v.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
-            } else if (progress < 1f) {
-                crossed = false
+            if (isCurrentlyActive) {
+                armedRight = right
+                val nowArmed = progress >= 1f
+                if (nowArmed && !armed) v.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
+                armed = nowArmed
+                armedCall = callAt(vh)
             }
         }
-        super.onChildDraw(c, rv, vh, dX, dY, actionState, isCurrentlyActive)
+        // Finger lifted while past the threshold: run the action once, the fill then fades back.
+        if (!isCurrentlyActive && armed) {
+            armed = false
+            armedCall?.let {
+                val action = actionFor(if (armedRight) ItemTouchHelper.RIGHT else ItemTouchHelper.LEFT)
+                SwipeActions.perform(activity, action, it.phoneNumber, it.name)
+            }
+        }
+        super.onChildDrawOver(c, rv, vh, 0f, dY, actionState, isCurrentlyActive)
     }
 }
