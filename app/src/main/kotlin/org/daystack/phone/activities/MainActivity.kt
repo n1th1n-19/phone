@@ -72,7 +72,10 @@ class MainActivity : SimpleActivity() {
         appLaunched(BuildConfig.APPLICATION_ID)
         setupOptionsMenu()
         refreshMenuItems()
-        setupEdgeToEdge(padBottomImeAndSystem = listOf(binding.mainBottomNav.root))
+        setupEdgeToEdge(
+            padTopSystem = listOf(binding.statusScrim),
+            padBottomImeAndSystem = listOf(binding.mainBottomNav.root)
+        )
         setupBottomNav(binding.mainBottomNav.root, keypadSelected = false)
         setupHomeHeader()
         // The pager sits above the tab bar, which is not part of the pager's own layout
@@ -134,6 +137,7 @@ class MainActivity : SimpleActivity() {
 
         updateMenuColors()
         styleHomeHeader()
+        binding.statusScrim.setBackgroundColor(getProperBackgroundColor())
         updateTextColors(binding.mainHolder)
         setupTabColors()
 

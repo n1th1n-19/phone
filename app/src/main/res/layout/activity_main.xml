@@ -43,6 +43,14 @@
         app:tabMinWidth="150dp"
         app:tabRippleColor="@null" />
 
+    <!-- Opaque strip under the status bar so scrolled content never shows behind the clock and icons. -->
+    <View
+        android:id="@+id/status_scrim"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top"
+        android:elevation="8dp" />
+
     <!-- Outside the scrolling holder: that holder is made taller than the screen while the header is open. -->
     <include
         android:id="@+id/main_bottom_nav"
