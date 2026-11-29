@@ -78,6 +78,11 @@ class CallNotificationManager(private val context: Context) {
                 setText(R.id.notification_caller_name, callerName)
                 setText(R.id.notification_call_status, context.getString(contentTextId))
                 setVisibleIf(R.id.notification_accept_call, callState == Call.STATE_RINGING)
+                setVisibleIf(R.id.notification_button_gap, callState == Call.STATE_RINGING)
+                setText(
+                    R.id.notification_decline_label,
+                    context.getString(if (callState == Call.STATE_RINGING) R.string.decline else R.string.hang_up)
+                )
 
                 setOnClickPendingIntent(R.id.notification_decline_call, declinePendingIntent)
                 setOnClickPendingIntent(R.id.notification_accept_call, acceptPendingIntent)

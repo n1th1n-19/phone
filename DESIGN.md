@@ -306,3 +306,5 @@ In-call control order is set in Settings > Calls > In-call button order: hold a 
 Swipe release: the fill springs back to the edge with an underdamped spring (damping 0.35, low stiffness) and bounces once or twice before settling. The card itself never moves.
 
 Incoming call: one slide track holds the red decline and green accept circles at its ends and a white knob in the middle. Dragging fills the track from the centre in the target colour (red or green), grows the target circle, fades the other and the labels. Release short of the end springs the knob back (damping 0.5). Reaching an end pops that circle, gives a haptic tick, then runs the action after 130 ms. Two pulse rings expand from the avatar while the phone rings and stop when the call starts.
+
+Call notification: avatar left, bold name and status beside it, then full-width pill buttons below. Ringing shows a red Decline pill and a green Accept pill with glyph and label; an active call shows one red Hang up pill. Button colours are fixed (red #D93025, green #1E8E3E, white text) so they read on light and dark shades.
