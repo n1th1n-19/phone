@@ -1,44 +1,59 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Call with: one card per SIM, tap to call. DESIGN.md 3.8. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/select_sim_holder"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:padding="@dimen/activity_margin">
+    android:paddingStart="20dp"
+    android:paddingTop="24dp"
+    android:paddingEnd="20dp"
+    android:paddingBottom="12dp">
 
     <org.daystack.commons.views.MyTextView
         android:id="@+id/select_sim_label"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:paddingStart="@dimen/small_margin"
-        android:paddingBottom="@dimen/activity_margin"
-        android:text="@string/select_sim"
-        android:textSize="@dimen/normal_text_size" />
-
-    <RadioGroup
-        android:id="@+id/select_sim_radio_group"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="@dimen/small_margin" />
+        android:accessibilityHeading="true"
+        android:text="@string/select_sim"
+        android:textSize="22sp"
+        android:textStyle="bold" />
 
-    <include layout="@layout/divider" />
+    <LinearLayout
+        android:id="@+id/select_sim_list"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:orientation="vertical" />
 
     <RelativeLayout
         android:id="@+id/select_sim_remember_holder"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/medium_margin"
+        android:layout_marginTop="8dp"
         android:background="?attr/selectableItemBackground"
-        android:paddingTop="@dimen/medium_margin"
-        android:paddingBottom="@dimen/medium_margin">
+        android:minHeight="56dp"
+        android:paddingStart="4dp"
+        android:paddingEnd="4dp">
 
-        <org.daystack.commons.views.MyAppCompatCheckbox
+        <org.daystack.commons.views.MyMaterialSwitch
             android:id="@+id/select_sim_remember"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
             android:background="@null"
             android:clickable="false"
-            android:text="@string/always_use_this_sim" />
-
+            android:text="@string/always_use_this_sim"
+            android:textSize="15sp" />
     </RelativeLayout>
+
+    <org.daystack.commons.views.MyTextView
+        android:id="@+id/select_sim_cancel"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:background="?attr/selectableItemBackground"
+        android:gravity="center"
+        android:text="@string/cancel"
+        android:textSize="16sp"
+        android:textStyle="bold" />
 </LinearLayout>
