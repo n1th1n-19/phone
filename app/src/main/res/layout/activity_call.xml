@@ -140,6 +140,30 @@
         tools:visibility="gone" />
 
     <ImageView
+        android:id="@+id/ring_a"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:contentDescription="@null"
+        android:src="@drawable/ds_call_ring"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="@id/caller_avatar"
+        app:layout_constraintEnd_toEndOf="@id/caller_avatar"
+        app:layout_constraintStart_toStartOf="@id/caller_avatar"
+        app:layout_constraintTop_toTopOf="@id/caller_avatar" />
+
+    <ImageView
+        android:id="@+id/ring_b"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:contentDescription="@null"
+        android:src="@drawable/ds_call_ring"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="@id/caller_avatar"
+        app:layout_constraintEnd_toEndOf="@id/caller_avatar"
+        app:layout_constraintStart_toStartOf="@id/caller_avatar"
+        app:layout_constraintTop_toTopOf="@id/caller_avatar" />
+
+    <ImageView
         android:id="@+id/caller_avatar"
         android:layout_width="0dp"
         android:layout_height="0dp"
@@ -425,6 +449,27 @@
         android:visibility="gone"
         tools:visibility="gone">
 
+        <View
+            android:id="@+id/call_track"
+            android:layout_width="0dp"
+            android:layout_height="96dp"
+            android:layout_marginHorizontal="20dp"
+            android:background="@drawable/ds_call_track"
+            app:layout_constraintBottom_toBottomOf="@+id/call_draggable"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@+id/call_draggable" />
+
+        <View
+            android:id="@+id/call_track_fill"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:background="@drawable/ds_call_track"
+            app:layout_constraintBottom_toBottomOf="@id/call_track"
+            app:layout_constraintEnd_toEndOf="@id/call_track"
+            app:layout_constraintStart_toStartOf="@id/call_track"
+            app:layout_constraintTop_toTopOf="@id/call_track" />
+
         <ImageView
             android:id="@+id/call_decline"
             android:layout_width="@dimen/incoming_call_button_size"
@@ -434,22 +479,20 @@
             android:padding="@dimen/medium_margin"
             android:src="@drawable/ic_call_end"
             app:layout_constraintBottom_toBottomOf="@+id/call_draggable"
-            app:layout_constraintEnd_toStartOf="@+id/call_draggable"
-            app:layout_constraintHorizontal_bias="0.5"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="@+id/call_draggable"
-            app:layout_constraintVertical_bias="0.85" />
+            android:layout_marginStart="12dp"
+            app:layout_constraintStart_toStartOf="@id/call_track"
+            app:layout_constraintTop_toTopOf="@+id/call_draggable" />
 
         <org.daystack.commons.views.MyTextView
             android:id="@+id/call_decline_label"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/normal_margin"
+            android:layout_marginTop="12dp"
             android:text="@string/decline"
             android:textSize="@dimen/bigger_text_size"
             app:layout_constraintEnd_toEndOf="@+id/call_decline"
             app:layout_constraintStart_toStartOf="@+id/call_decline"
-            app:layout_constraintTop_toBottomOf="@+id/call_decline" />
+            app:layout_constraintTop_toBottomOf="@+id/call_track" />
 
         <ImageView
             android:id="@+id/call_left_arrow"
@@ -524,23 +567,21 @@
             android:padding="@dimen/medium_margin"
             android:src="@drawable/ic_call_accept"
             app:layout_constraintBottom_toBottomOf="@+id/call_draggable"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.5"
-            app:layout_constraintStart_toEndOf="@+id/call_draggable"
-            app:layout_constraintTop_toTopOf="@+id/call_draggable"
-            app:layout_constraintVertical_bias="0.85" />
+            android:layout_marginEnd="12dp"
+            app:layout_constraintEnd_toEndOf="@id/call_track"
+            app:layout_constraintTop_toTopOf="@+id/call_draggable" />
 
         <org.daystack.commons.views.MyTextView
             android:id="@+id/call_accept_label"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/normal_margin"
+            android:layout_marginTop="12dp"
             android:elevation="@dimen/medium_margin"
             android:text="@string/accept"
             android:textSize="@dimen/bigger_text_size"
             app:layout_constraintEnd_toEndOf="@+id/call_accept"
             app:layout_constraintStart_toStartOf="@+id/call_accept"
-            app:layout_constraintTop_toBottomOf="@+id/call_accept" />
+            app:layout_constraintTop_toBottomOf="@+id/call_track" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

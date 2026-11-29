@@ -304,3 +304,5 @@ Opened from "View contacts" or search. Same search pill at the top, alphabetical
 In-call control order is set in Settings > Calls > In-call button order: hold a row and drag, OK saves, Reset restores the default. The in-call screen itself never reorders. Hidden controls keep their place in the order.
 
 Swipe release: the fill springs back to the edge with an underdamped spring (damping 0.35, low stiffness) and bounces once or twice before settling. The card itself never moves.
+
+Incoming call: one slide track holds the red decline and green accept circles at its ends and a white knob in the middle. Dragging fills the track from the centre in the target colour (red or green), grows the target circle, fades the other and the labels. Release short of the end springs the knob back (damping 0.5). Reaching an end pops that circle, gives a haptic tick, then runs the action after 130 ms. Two pulse rings expand from the avatar while the phone rings and stop when the call starts.

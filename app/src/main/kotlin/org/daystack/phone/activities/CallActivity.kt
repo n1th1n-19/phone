@@ -4,6 +4,12 @@ import android.annotation.SuppressLint
 import android.app.KeyguardManager
 import android.content.Context
 import android.content.Intent
+import android.content.res.ColorStateList
+import android.graphics.Rect
+import androidx.dynamicanimation.animation.DynamicAnimation
+import androidx.dynamicanimation.animation.SpringAnimation
+import androidx.dynamicanimation.animation.SpringForce
+import android.animation.ValueAnimator
 import android.graphics.drawable.LayerDrawable
 import android.graphics.drawable.RippleDrawable
 import android.media.AudioManager
@@ -40,6 +46,7 @@ import org.daystack.phone.extensions.*
 import org.daystack.phone.helpers.*
 import org.daystack.phone.models.AudioRoute
 import org.daystack.phone.models.CallContact
+import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
 
@@ -103,6 +110,7 @@ class CallActivity : SimpleActivity() {
     }
 
     override fun onDestroy() {
+        stopRings()
         super.onDestroy()
         CallManager.removeListener(callCallback)
         disableProximitySensor()
@@ -148,6 +156,8 @@ class CallActivity : SimpleActivity() {
             callDraggableBackground.beGone()
             callLeftArrow.beGone()
             callRightArrow.beGone()
+            callTrack.beGone()
+            callTrackFill.beGone()
 
             callDecline.setOnClickListener {
                 endCall()
@@ -354,13 +364,50 @@ class CallActivity : SimpleActivity() {
             startArrowAnimation(callRightArrow, initialRightArrowX, initialRightArrowScaleX, initialRightArrowScaleY, rightArrowTranslation)
         }
 
-        callDraggable.drawable.mutate().setTint(getProperTextColor())
         callDraggableBackground.drawable.mutate().setTint(getProperTextColor())
+
+        callDraggable.setBackgroundResource(R.drawable.ds_call_knob)
+        callDraggable.drawable.mutate().setTint(0xFF000000.toInt())
+        callTrackFill.visibility = View.INVISIBLE
+        val declineColor = getColor(R.color.md_red_400)
+        val acceptColor = getColor(R.color.md_green_400)
+        val leftColor = if (isRtl) acceptColor else declineColor
+        val rightColor = if (isRtl) declineColor else acceptColor
+        val leftCircle = if (isRtl) callAccept else callDecline
+        val rightCircle = if (isRtl) callDecline else callAccept
+        val leftLabel = if (isRtl) callAcceptLabel else callDeclineLabel
+        val rightLabel = if (isRtl) callDeclineLabel else callAcceptLabel
+        var knobSpring: SpringAnimation? = null
+
+        // One place that restyles the track from the knob position: fill, end circles, labels.
+        fun updateTrack() {
+            val range = maxDragX - initialDraggableX
+            val p = if (range == 0f) 0f else ((callDraggable.x - initialDraggableX) / range).coerceIn(-1f, 1f)
+            val a = abs(p)
+            val toRight = callDraggable.x >= initialDraggableX
+            val center = callTrack.width / 2
+            val knobCenter = (callDraggable.x + callDraggable.width / 2 - callTrack.left).toInt()
+            callTrackFill.clipBounds = if (toRight) Rect(center, 0, max(center, knobCenter), callTrack.height)
+            else Rect(min(center, knobCenter), 0, center, callTrack.height)
+            callTrackFill.backgroundTintList = ColorStateList.valueOf(
+                (if (toRight) rightColor else leftColor) and 0x00FFFFFF or ((a * 0.55f * 255).toInt() shl 24)
+            )
+            callTrackFill.visibility = if (a == 0f) View.INVISIBLE else View.VISIBLE
+            val on = if (toRight) rightCircle else leftCircle
+            val off = if (toRight) leftCircle else rightCircle
+            on.scaleX = 1f + 0.25f * a; on.scaleY = on.scaleX
+            off.scaleX = 1f - 0.2f * a; off.scaleY = off.scaleX
+            off.alpha = 1f - 0.7f * a
+            (if (toRight) rightLabel else leftLabel).alpha = 1f - a * 0.5f
+            (if (toRight) leftLabel else rightLabel).alpha = 1f - a
+            callDraggable.scaleX = 1f + 0.08f * a; callDraggable.scaleY = callDraggable.scaleX
+        }
 
         var lock = false
         callDraggable.setOnTouchListener { _, event ->
             when (event.action) {
                 MotionEvent.ACTION_DOWN -> {
+                    knobSpring?.cancel()
                     dragDownX = event.x
                     callDraggableBackground.animate().alpha(0f)
                     stopAnimation = true
@@ -371,64 +418,50 @@ class CallActivity : SimpleActivity() {
 
                 MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
                     dragDownX = 0f
-                    callDraggable.animate().x(initialDraggableX).withEndAction {
-                        callDraggableBackground.animate().alpha(0.2f)
+                    if (!lock) {
+                        // Springs back past the rest point and settles; the track restyles every frame.
+                        knobSpring = SpringAnimation(callDraggable, DynamicAnimation.X, initialDraggableX).apply {
+                            spring.dampingRatio = 0.5f
+                            spring.stiffness = SpringForce.STIFFNESS_MEDIUM
+                            addUpdateListener { _, _, _ -> updateTrack() }
+                            addEndListener { _, _, _, _ ->
+                                callDraggable.x = initialDraggableX
+                                updateTrack()
+                                callDraggableBackground.animate().alpha(0.2f)
+                            }
+                            start()
+                        }
+                        callDraggable.setImageDrawable(getDrawable(R.drawable.ic_phone_down_vector))
+                        callDraggable.drawable.mutate().setTint(0xFF000000.toInt())
+                        callLeftArrow.animate().alpha(1f)
+                        callRightArrow.animate().alpha(1f)
+                        stopAnimation = false
+                        startArrowAnimation(callLeftArrow, initialLeftArrowX, initialLeftArrowScaleX, initialLeftArrowScaleY, leftArrowTranslation)
+                        startArrowAnimation(callRightArrow, initialRightArrowX, initialRightArrowScaleX, initialRightArrowScaleY, rightArrowTranslation)
                     }
-                    callDraggable.setImageDrawable(getDrawable(R.drawable.ic_phone_down_vector))
-                    callDraggable.drawable.mutate().setTint(getProperTextColor())
-                    callLeftArrow.animate().alpha(1f)
-                    callRightArrow.animate().alpha(1f)
-                    stopAnimation = false
-                    startArrowAnimation(callLeftArrow, initialLeftArrowX, initialLeftArrowScaleX, initialLeftArrowScaleY, leftArrowTranslation)
-                    startArrowAnimation(callRightArrow, initialRightArrowX, initialRightArrowScaleX, initialRightArrowScaleY, rightArrowTranslation)
                 }
 
-                MotionEvent.ACTION_MOVE -> {
+                MotionEvent.ACTION_MOVE -> if (!lock) {
                     callDraggable.x = min(maxDragX, max(minDragX, event.rawX - dragDownX))
-                    when {
-                        callDraggable.x >= maxDragX - 50f -> {
-                            if (!lock) {
-                                lock = true
-                                callDraggable.performHapticFeedback()
-                                if (isRtl) {
-                                    endCall()
-                                } else {
-                                    acceptCall()
-                                }
-                            }
-                        }
-
-                        callDraggable.x <= minDragX + 50f -> {
-                            if (!lock) {
-                                lock = true
-                                callDraggable.performHapticFeedback()
-                                if (isRtl) {
-                                    acceptCall()
-                                } else {
-                                    endCall()
-                                }
-                            }
-                        }
-
-                        callDraggable.x > initialDraggableX -> {
-                            lock = false
-                            val drawableRes = if (isRtl) {
-                                R.drawable.ic_phone_down_red_vector
-                            } else {
-                                R.drawable.ic_phone_green_vector
-                            }
-                            callDraggable.setImageDrawable(getDrawable(drawableRes))
-                        }
-
-                        callDraggable.x <= initialDraggableX -> {
-                            lock = false
-                            val drawableRes = if (isRtl) {
-                                R.drawable.ic_phone_green_vector
-                            } else {
-                                R.drawable.ic_phone_down_red_vector
-                            }
-                            callDraggable.setImageDrawable(getDrawable(drawableRes))
-                        }
+                    updateTrack()
+                    val atRight = callDraggable.x >= maxDragX - 50f
+                    val atLeft = callDraggable.x <= minDragX + 50f
+                    if (atRight || atLeft) {
+                        lock = true
+                        callDraggable.performHapticFeedback()
+                        val accept = atRight != isRtl
+                        // Pop the chosen end circle, then run the action.
+                        val circle = if (atRight) rightCircle else leftCircle
+                        circle.animate().scaleX(1.45f).scaleY(1.45f).setDuration(110).withEndAction {
+                            circle.animate().scaleX(1.25f).scaleY(1.25f).setDuration(90).start()
+                        }.start()
+                        callDraggable.postDelayed({ if (accept) acceptCall() else endCall() }, 130)
+                    } else {
+                        val toRight = callDraggable.x > initialDraggableX
+                        val green = toRight != isRtl
+                        callDraggable.setImageDrawable(
+                            getDrawable(if (green) R.drawable.ic_phone_green_vector else R.drawable.ic_phone_down_red_vector)
+                        )
                     }
                 }
             }
@@ -855,11 +888,42 @@ class CallActivity : SimpleActivity() {
         binding.callEnd.beVisible()
     }
 
+    private val ringAnimators = mutableListOf<ValueAnimator>()
+
+    private fun startRings() {
+        if (ringAnimators.isNotEmpty()) return
+        listOf(binding.ringA to 0L, binding.ringB to 900L).forEach { (ring, delay) ->
+            ring.beVisible()
+            ringAnimators += ValueAnimator.ofFloat(0f, 1f).apply {
+                duration = 1800
+                startDelay = delay
+                repeatCount = ValueAnimator.INFINITE
+                interpolator = android.view.animation.DecelerateInterpolator()
+                addUpdateListener {
+                    val t = it.animatedValue as Float
+                    ring.scaleX = 1f + 0.55f * t
+                    ring.scaleY = ring.scaleX
+                    ring.alpha = 0.7f * (1f - t)
+                }
+                start()
+            }
+        }
+    }
+
+    private fun stopRings() {
+        ringAnimators.forEach { it.cancel() }
+        ringAnimators.clear()
+        binding.ringA.beGone()
+        binding.ringB.beGone()
+    }
+
     private fun callRinging() {
         binding.incomingCallHolder.beVisible()
+        startRings()
     }
 
     private fun callStarted() {
+        stopRings()
         enableProximitySensor()
         binding.incomingCallHolder.beGone()
         binding.ongoingCallHolder.beVisible()
