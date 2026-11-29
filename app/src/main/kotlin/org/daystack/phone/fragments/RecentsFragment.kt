@@ -209,6 +209,9 @@ class RecentsFragment(
                 )
 
                 binding.recentsList.adapter = recentsAdapter
+                androidx.recyclerview.widget.ItemTouchHelper(
+                    org.daystack.phone.helpers.CallCardSwipe(activity as SimpleActivity) { recentsAdapter }
+                ).attachToRecyclerView(binding.recentsList)
                 recentsAdapter?.updateItems(recents)
             } else {
                 recentsAdapter?.updateItems(recents)

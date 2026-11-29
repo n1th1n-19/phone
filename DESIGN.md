@@ -243,6 +243,8 @@ Top to bottom, all in one scrolling column:
 
 Tap a card = open call detail; call button = call back. Long-press = action sheet. Search filters both favourites and history.
 
+**Swipe on a call card.** Swiping right fills the card with green and runs the right action (default Call); swiping left fills it blue and runs the left action (default Text message). The card slides aside past 40% of its width, ticks, runs the action and springs back. Nothing is deleted. Each side can be Call, Text message, WhatsApp, Telegram or nothing (Settings, main screen). Unknown and hidden numbers do not swipe. Cards are 56dp avatar, 16dp vertical padding, 6dp gap.
+
 ### 4.3 Contacts
 
 Opened from "View contacts" or search. Same search pill at the top, alphabetical list with a fast-scroll index, contact detail on tap. Back returns to Home.

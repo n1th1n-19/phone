@@ -103,4 +103,13 @@
     <string name="call_type_outgoing">Outgoing call</string>
     <string name="call_type_missed">Missed call</string>
     <string name="call_type_incoming">Incoming call</string>
+    <string name="swipe_right_action">Swipe right on a call</string>
+    <string name="swipe_left_action">Swipe left on a call</string>
+    <string name="swipe_action_call">Call</string>
+    <string name="swipe_action_sms">Text message</string>
+    <string name="swipe_action_whatsapp">WhatsApp message</string>
+    <string name="swipe_action_telegram">Telegram message</string>
+    <string name="swipe_action_none">Do nothing</string>
+    <string name="swipe_app_missing_whatsapp">WhatsApp is not installed</string>
+    <string name="swipe_app_missing_telegram">Telegram is not installed</string>
 </resources>

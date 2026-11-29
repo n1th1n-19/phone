@@ -16,6 +16,8 @@ import java.util.Locale
 
 class Config(context: Context) : BaseConfig(context) {
     companion object {
+        private const val SWIPE_RIGHT_ACTION = "swipe_right_action"
+        private const val SWIPE_LEFT_ACTION = "swipe_left_action"
         fun newInstance(context: Context) = Config(context)
     }
 
@@ -111,6 +113,14 @@ class Config(context: Context) : BaseConfig(context) {
     var disableProximitySensor: Boolean
         get() = prefs.getBoolean(DISABLE_PROXIMITY_SENSOR, false)
         set(disableProximitySensor) = prefs.edit().putBoolean(DISABLE_PROXIMITY_SENSOR, disableProximitySensor).apply()
+
+    var swipeRightAction: Int
+        get() = prefs.getInt(SWIPE_RIGHT_ACTION, SwipeActions.CALL)
+        set(value) = prefs.edit { putInt(SWIPE_RIGHT_ACTION, value) }
+
+    var swipeLeftAction: Int
+        get() = prefs.getInt(SWIPE_LEFT_ACTION, SwipeActions.SMS)
+        set(value) = prefs.edit { putInt(SWIPE_LEFT_ACTION, value) }
 
     var disableSwipeToAnswer: Boolean
         get() = prefs.getBoolean(DISABLE_SWIPE_TO_ANSWER, false)

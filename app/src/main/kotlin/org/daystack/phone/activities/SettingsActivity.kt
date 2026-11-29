@@ -10,6 +10,7 @@ import kotlinx.serialization.json.Json
 import org.daystack.commons.activities.ManageBlockedNumbersActivity
 import org.daystack.commons.dialogs.ChangeDateTimeFormatDialog
 import org.daystack.commons.dialogs.RadioGroupDialog
+import org.daystack.phone.helpers.SwipeActions
 import org.daystack.commons.extensions.baseConfig
 import org.daystack.commons.extensions.beVisibleIf
 import org.daystack.commons.extensions.getFontSizeText
@@ -100,6 +101,7 @@ class SettingsActivity : SimpleActivity() {
         setupManageShownTabs()
         setupDefaultTab()
         setupOnContactClick()
+        setupSwipeActions()
         setupDialPadOpen()
         setupGroupSubsequentCalls()
         setupStartNameWithSurname()
@@ -250,6 +252,21 @@ class SettingsActivity : SimpleActivity() {
             else -> R.string.last_used_tab
         }
     )
+
+    private fun setupSwipeActions() {
+        fun bind(holder: android.view.View, value: android.widget.TextView, get: () -> Int, set: (Int) -> Unit) {
+            value.text = getString(SwipeActions.label(get()))
+            holder.setOnClickListener {
+                val items = ArrayList(SwipeActions.all.map { RadioItem(it, getString(SwipeActions.label(it))) })
+                RadioGroupDialog(this, items, get()) {
+                    set(it as Int)
+                    value.text = getString(SwipeActions.label(it))
+                }
+            }
+        }
+        bind(binding.settingsSwipeRightHolder, binding.settingsSwipeRight, { config.swipeRightAction }, { config.swipeRightAction = it })
+        bind(binding.settingsSwipeLeftHolder, binding.settingsSwipeLeft, { config.swipeLeftAction }, { config.swipeLeftAction = it })
+    }
 
     private fun setupOnContactClick() {
         binding.settingsOnContactClick.text = getOnContactClickText()

@@ -95,6 +95,22 @@
 
             </RelativeLayout>
 
+            <RelativeLayout android:id="@+id/settings_swipe_right_holder" style="@style/SettingsHolderTextViewStyle" android:layout_width="match_parent" android:layout_height="wrap_content">
+
+                <org.daystack.commons.views.MyTextView android:id="@+id/settings_swipe_right_label" style="@style/SettingsTextLabelStyle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/swipe_right_action"/>
+
+                <org.daystack.commons.views.MyTextView android:id="@+id/settings_swipe_right" style="@style/SettingsTextValueStyle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_below="@+id/settings_swipe_right_label"/>
+
+            </RelativeLayout>
+
+            <RelativeLayout android:id="@+id/settings_swipe_left_holder" style="@style/SettingsHolderTextViewStyle" android:layout_width="match_parent" android:layout_height="wrap_content">
+
+                <org.daystack.commons.views.MyTextView android:id="@+id/settings_swipe_left_label" style="@style/SettingsTextLabelStyle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/swipe_left_action"/>
+
+                <org.daystack.commons.views.MyTextView android:id="@+id/settings_swipe_left" style="@style/SettingsTextValueStyle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_below="@+id/settings_swipe_left_label"/>
+
+            </RelativeLayout>
+
             <RelativeLayout android:id="@+id/settings_open_dialpad_at_launch_holder" style="@style/SettingsHolderSwitchStyle" android:layout_width="match_parent" android:layout_height="wrap_content">
 
                 <org.daystack.commons.views.MyMaterialSwitch android:id="@+id/settings_open_dialpad_at_launch" style="@style/SettingsSwitchStyle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/open_dialpad_by_default"/>
