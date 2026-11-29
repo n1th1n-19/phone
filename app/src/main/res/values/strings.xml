@@ -113,4 +113,19 @@
     <string name="swipe_app_missing_whatsapp">WhatsApp is not installed</string>
     <string name="swipe_app_missing_telegram">Telegram is not installed</string>
     <string name="sim_option_name">SIM %1$d, %2$s</string>
+    <string name="call_note">Add a note</string>
+    <string name="call_record">Record call</string>
+    <string name="call_record_stop">Stop recording</string>
+    <string name="spam_suspected">Suspected spam</string>
+    <string name="spam_block">Block</string>
+    <string name="spam_mark">Mark as spam</string>
+    <string name="spam_reason_marked">You marked this number as spam</string>
+    <string name="spam_reason_verification">The network could not verify this caller</string>
+    <string name="spam_blocked">Number blocked</string>
+    <string name="call_note_hint">Note about this call</string>
+    <string name="call_note_saved">Note saved</string>
+    <string name="record_notice">Recording captures your voice, and the other person only when the speaker is on. Android does not let apps record the other side of a call directly. No sound is played to the caller. Laws on recording calls differ by country: you are responsible for getting consent where it is required. Recordings are saved in Music/Call recordings on this phone.</string>
+    <string name="record_start">Record</string>
+    <string name="record_saved">Recording saved in Music/Call recordings</string>
+    <string name="record_failed">Could not start recording</string>
 </resources>

@@ -298,3 +298,5 @@ Opened from "View contacts" or search. Same search pill at the top, alphabetical
 - Call recording.
 - Cloud caller ID or spam databases (no internet permission).
 - Widgets: planned later, see [FEATURES.md](FEATURES.md).
+
+**In-call additions.** Controls sit in a grid of four per row: mute, speaker, keypad, record, then hold, add call, note. Status (Dialing, timer, Call ended) is a pill on the card surface with the SIM badge beside it. The timer uses tabular digits. Record turns red with a stop glyph while recording, and records the microphone only (the far side only on speaker); a one-time notice explains this and the consent rules. Note opens a small text dialog, stored per number. A spam call (number marked by the user, or caller verification failed) replaces the avatar with a red shield, colours the name red and shows a red-outlined banner with Block. Unsaved numbers show "Mark as spam" under the status.

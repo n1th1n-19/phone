@@ -16,6 +16,9 @@ import java.util.Locale
 
 class Config(context: Context) : BaseConfig(context) {
     companion object {
+        private const val SPAM_NUMBERS = "spam_numbers"
+        private const val RECORD_NOTICE_SHOWN = "record_notice_shown"
+        private const val NOTE_PREFIX = "call_note_"
         private const val SWIPE_RIGHT_ACTION = "swipe_right_action"
         private const val SWIPE_LEFT_ACTION = "swipe_left_action"
         fun newInstance(context: Context) = Config(context)
@@ -113,6 +116,29 @@ class Config(context: Context) : BaseConfig(context) {
     var disableProximitySensor: Boolean
         get() = prefs.getBoolean(DISABLE_PROXIMITY_SENSOR, false)
         set(disableProximitySensor) = prefs.edit().putBoolean(DISABLE_PROXIMITY_SENSOR, disableProximitySensor).apply()
+
+    /** Last 10 digits of numbers the user marked as spam. */
+    var spamNumbers: Set<String>
+        get() = prefs.getStringSet(SPAM_NUMBERS, emptySet()) ?: emptySet()
+        set(value) = prefs.edit { putStringSet(SPAM_NUMBERS, value) }
+
+    var recordNoticeShown: Boolean
+        get() = prefs.getBoolean(RECORD_NOTICE_SHOWN, false)
+        set(value) = prefs.edit { putBoolean(RECORD_NOTICE_SHOWN, value) }
+
+    fun getCallNote(number: String): String = prefs.getString(NOTE_PREFIX + numberKey(number), "") ?: ""
+
+    fun saveCallNote(number: String, note: String) = prefs.edit {
+        if (note.isBlank()) remove(NOTE_PREFIX + numberKey(number)) else putString(NOTE_PREFIX + numberKey(number), note.trim())
+    }
+
+    fun isSpam(number: String) = numberKey(number).isNotEmpty() && numberKey(number) in spamNumbers
+
+    fun markSpam(number: String) {
+        spamNumbers = spamNumbers + numberKey(number)
+    }
+
+    private fun numberKey(number: String) = number.filter(Char::isDigit).takeLast(10)
 
     var swipeRightAction: Int
         get() = prefs.getInt(SWIPE_RIGHT_ACTION, SwipeActions.CALL)

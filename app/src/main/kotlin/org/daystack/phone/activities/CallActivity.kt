@@ -7,6 +7,7 @@ import android.content.Intent
 import android.graphics.drawable.LayerDrawable
 import android.graphics.drawable.RippleDrawable
 import android.media.AudioManager
+import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -31,7 +32,9 @@ import org.daystack.commons.extensions.*
 import org.daystack.commons.helpers.*
 import org.daystack.commons.models.SimpleListItem
 import org.daystack.phone.R
+import org.daystack.commons.dialogs.ConfirmationDialog
 import org.daystack.phone.databinding.ActivityCallBinding
+import org.daystack.phone.databinding.DialogCallNoteBinding
 import org.daystack.phone.dialogs.DynamicBottomSheetChooserDialog
 import org.daystack.phone.extensions.*
 import org.daystack.phone.helpers.*
@@ -55,6 +58,7 @@ class CallActivity : SimpleActivity() {
     private var isMicrophoneOff = false
     private var isCallEnded = false
     private var callContact: CallContact? = null
+    private val callRecorder by lazy { CallRecorder(this) }
     private var proximityWakeLock: PowerManager.WakeLock? = null
     private var screenOnWakeLock: PowerManager.WakeLock? = null
     private var callDuration = 0
@@ -102,6 +106,7 @@ class CallActivity : SimpleActivity() {
         super.onDestroy()
         CallManager.removeListener(callCallback)
         disableProximitySensor()
+        if (callRecorder.isRecording) callRecorder.stop()
 
         if (screenOnWakeLock?.isHeld == true) {
             screenOnWakeLock!!.release()
@@ -161,6 +166,18 @@ class CallActivity : SimpleActivity() {
 
         callToggleHold.setOnClickListener {
             toggleHold()
+        }
+
+        callNote.setOnClickListener { showNoteDialog() }
+        callRecord.setOnClickListener { toggleRecording() }
+        spamBlock.setOnClickListener {
+            callContact?.number?.takeIf { it.isNotEmpty() }?.let { addBlockedNumber(it) }
+            toast(R.string.spam_blocked)
+            endCall()
+        }
+        markSpam.setOnClickListener {
+            callContact?.number?.let { config.markSpam(it) }
+            applySpamState()
         }
 
         callAdd.setOnClickListener {
@@ -240,7 +257,7 @@ class CallActivity : SimpleActivity() {
         val inactiveColor = getInactiveButtonColor()
         arrayOf(
             callToggleMicrophone, callToggleSpeaker, callDialpad,
-            callToggleHold, callAdd, callSwap, callMerge, callManage
+            callToggleHold, callAdd, callSwap, callMerge, callManage, callNote, callRecord
         ).forEach {
             it.applyColorFilter(bgColor.getContrastColor())
             it.background.applyColorFilter(inactiveColor)
@@ -248,7 +265,7 @@ class CallActivity : SimpleActivity() {
 
         arrayOf(
             callToggleMicrophone, callToggleSpeaker, callDialpad,
-            callToggleHold, callAdd, callSwap, callMerge, callManage
+            callToggleHold, callAdd, callSwap, callMerge, callManage, callNote, callRecord
         ).forEach { imageView ->
             imageView.setOnLongClickListener {
                 if (!imageView.contentDescription.isNullOrEmpty()) {
@@ -615,6 +632,88 @@ class CallActivity : SimpleActivity() {
                 }
             }
         }
+        applySpamState()
+    }
+
+    /** Spam calls get a red banner, a shield instead of the avatar and a red name. */
+    private fun applySpamState() = binding.apply {
+        val contact = callContact ?: return@apply
+        val call = CallManager.getPrimaryCall()
+        val failed = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R &&
+            call?.details?.callerNumberVerificationStatus == Call.Details.VERIFICATION_STATUS_FAILED
+        val marked = config.isSpam(contact.number)
+        val isSpam = marked || failed
+        spamBanner.beVisibleIf(isSpam)
+        // Only unsaved numbers can be marked: a saved contact has a name different from the number
+        markSpam.beVisibleIf(!isSpam && contact.number.isNotEmpty() && (contact.name.isEmpty() || contact.name == contact.number))
+        if (isSpam) {
+            spamReason.setText(if (marked) R.string.spam_reason_marked else R.string.spam_reason_verification)
+            val red = getColor(org.daystack.commons.R.color.ds_red)
+            callerAvatar.apply {
+                setBackgroundResource(R.drawable.circle_background)
+                setImageResource(R.drawable.ic_spam_vector)
+                setPadding(resources.getDimensionPixelSize(R.dimen.big_margin))
+                applyColorFilter(0xFFFFFFFF.toInt())
+                background.applyColorFilter(red)
+            }
+            callerNameLabel.setTextColor(red)
+        }
+    }
+
+    private fun showNoteDialog() {
+        val number = callContact?.number.orEmpty()
+        val view = DialogCallNoteBinding.inflate(layoutInflater)
+        view.callNoteInput.setText(config.getCallNote(number))
+        getAlertDialogBuilder()
+            .setPositiveButton(org.daystack.commons.R.string.ok) { _, _ ->
+                config.saveCallNote(number, view.callNoteInput.text.toString())
+                toast(R.string.call_note_saved)
+            }
+            .setNegativeButton(org.daystack.commons.R.string.cancel, null)
+            .apply { setupDialogStuff(view.root, this, titleId = R.string.call_note) }
+    }
+
+    private fun toggleRecording() {
+        if (callRecorder.isRecording) {
+            stopRecording()
+            return
+        }
+        handlePermission(PERMISSION_RECORD_AUDIO) { granted ->
+            if (!granted) return@handlePermission
+            val begin = {
+                if (callRecorder.start(callContact?.name?.ifEmpty { callContact?.number }.orEmpty())) {
+                    updateRecordButton()
+                } else {
+                    toast(R.string.record_failed)
+                }
+            }
+            if (config.recordNoticeShown) {
+                begin()
+            } else {
+                ConfirmationDialog(
+                    this, messageId = R.string.record_notice,
+                    positive = R.string.record_start, negative = org.daystack.commons.R.string.cancel
+                ) {
+                    config.recordNoticeShown = true
+                    begin()
+                }
+            }
+        }
+    }
+
+    private fun stopRecording() {
+        if (!callRecorder.isRecording) return
+        if (callRecorder.stop()) toast(R.string.record_saved)
+        updateRecordButton()
+    }
+
+    private fun updateRecordButton() = binding.callRecord.apply {
+        val on = callRecorder.isRecording
+        setImageResource(if (on) R.drawable.ic_record_stop_vector else R.drawable.ic_record_vector)
+        contentDescription = getString(if (on) R.string.call_record_stop else R.string.call_record)
+        val red = getColor(org.daystack.commons.R.color.ds_red)
+        background.applyColorFilter(if (on) red else getInactiveButtonColor())
+        applyColorFilter(if (on) 0xFFFFFFFF.toInt() else getProperBackgroundColor().getContrastColor())
     }
 
     private fun getContactNameOrNumber(contact: CallContact): String {
@@ -766,6 +865,7 @@ class CallActivity : SimpleActivity() {
     }
 
     private fun endCall() {
+        stopRecording()
         CallManager.reject()
         disableProximitySensor()
         audioRouteChooserDialog?.dismissAllowingStateLoss()
@@ -894,7 +994,7 @@ class CallActivity : SimpleActivity() {
 
     private fun getActiveButtonColor() = getProperPrimaryColor()
 
-    private fun getInactiveButtonColor() = getProperTextColor().adjustAlpha(0.10f)
+    private fun getInactiveButtonColor() = getColor(org.daystack.commons.R.color.ds_bg_card)
 
     private fun toggleButtonColor(view: ImageView, enabled: Boolean) {
         if (enabled) {
