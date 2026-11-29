@@ -121,7 +121,13 @@
 
             <TextView android:id="@+id/settings_calls_label" style="@style/SettingsSectionLabelStyle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/calls"/>
 
-            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/ds_card_group" android:layout_marginStart="16dp" android:layout_marginEnd="16dp" android:clipToOutline="true" android:outlineProvider="background"><RelativeLayout android:id="@+id/settings_group_subsequent_calls_holder" style="@style/SettingsHolderSwitchStyle" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:background="@drawable/ds_card_group" android:layout_marginStart="16dp" android:layout_marginEnd="16dp" android:clipToOutline="true" android:outlineProvider="background"><RelativeLayout android:id="@+id/settings_call_button_order_holder" style="@style/SettingsHolderTextViewStyle" android:layout_width="match_parent" android:layout_height="wrap_content">
+
+                <org.daystack.commons.views.MyTextView android:id="@+id/settings_call_button_order_label" style="@style/SettingsTextLabelStyle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/call_button_order"/>
+
+            </RelativeLayout>
+
+            <RelativeLayout android:id="@+id/settings_group_subsequent_calls_holder" style="@style/SettingsHolderSwitchStyle" android:layout_width="match_parent" android:layout_height="wrap_content">
 
                 <org.daystack.commons.views.MyMaterialSwitch android:id="@+id/settings_group_subsequent_calls" style="@style/SettingsSwitchStyle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/group_subsequent_calls"/>
 

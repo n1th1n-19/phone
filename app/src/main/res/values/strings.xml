@@ -128,4 +128,11 @@
     <string name="record_start">Record</string>
     <string name="record_saved">Recording saved in Music/Call recordings</string>
     <string name="record_failed">Could not start recording</string>
+    <string name="call_btn_mute">Mute</string>
+    <string name="call_btn_speaker">Speaker</string>
+    <string name="call_btn_hold">Hold</string>
+    <string name="call_btn_manage">Manage conference</string>
+    <string name="call_button_order">In-call button order</string>
+    <string name="call_button_order_hint">Hold a button and drag to reorder.</string>
+    <string name="reset">Reset</string>
 </resources>

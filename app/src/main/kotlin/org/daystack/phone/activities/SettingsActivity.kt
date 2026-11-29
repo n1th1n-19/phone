@@ -1,5 +1,6 @@
 package org.daystack.phone.activities
 
+import org.daystack.phone.helpers.CallButtons
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
@@ -7,6 +8,8 @@ import android.view.Menu
 import androidx.activity.result.contract.ActivityResultContracts
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
+import org.daystack.commons.extensions.getProperTextColor
+import org.daystack.commons.extensions.setupDialogStuff
 import org.daystack.commons.activities.ManageBlockedNumbersActivity
 import org.daystack.commons.dialogs.ChangeDateTimeFormatDialog
 import org.daystack.commons.dialogs.RadioGroupDialog
@@ -102,6 +105,7 @@ class SettingsActivity : SimpleActivity() {
         setupDefaultTab()
         setupOnContactClick()
         setupSwipeActions()
+        setupCallButtonOrder()
         setupDialPadOpen()
         setupGroupSubsequentCalls()
         setupStartNameWithSurname()
@@ -252,6 +256,64 @@ class SettingsActivity : SimpleActivity() {
             else -> R.string.last_used_tab
         }
     )
+
+    private fun setupCallButtonOrder() {
+        binding.settingsCallButtonOrderHolder.setOnClickListener {
+            val keys = CallButtons.order(config.callButtonOrder).toMutableList()
+            val density = resources.displayMetrics.density
+            val pad = (16 * density).toInt()
+            val list = androidx.recyclerview.widget.RecyclerView(this).apply {
+                layoutManager = androidx.recyclerview.widget.LinearLayoutManager(this@SettingsActivity)
+                setPadding(pad, pad / 2, pad, 0)
+            }
+            val textColor = getProperTextColor()
+            list.adapter = object : androidx.recyclerview.widget.RecyclerView.Adapter<androidx.recyclerview.widget.RecyclerView.ViewHolder>() {
+                override fun getItemCount() = keys.size
+                override fun onCreateViewHolder(parent: android.view.ViewGroup, viewType: Int) =
+                    object : androidx.recyclerview.widget.RecyclerView.ViewHolder(android.widget.TextView(parent.context).apply {
+                        layoutParams = android.view.ViewGroup.LayoutParams(-1, (52 * density).toInt())
+                        gravity = android.view.Gravity.CENTER_VERTICAL
+                        textSize = 16f
+                        setTextColor(textColor)
+                    }) {}
+                override fun onBindViewHolder(holder: androidx.recyclerview.widget.RecyclerView.ViewHolder, position: Int) {
+                    (holder.itemView as android.widget.TextView).text = "${position + 1}   ${getString(CallButtons.labels.getValue(keys[position]))}"
+                }
+            }
+            androidx.recyclerview.widget.ItemTouchHelper(object : androidx.recyclerview.widget.ItemTouchHelper.SimpleCallback(
+                androidx.recyclerview.widget.ItemTouchHelper.UP or androidx.recyclerview.widget.ItemTouchHelper.DOWN, 0
+            ) {
+                override fun onMove(rv: androidx.recyclerview.widget.RecyclerView, v: androidx.recyclerview.widget.RecyclerView.ViewHolder, t: androidx.recyclerview.widget.RecyclerView.ViewHolder): Boolean {
+                    val from = v.bindingAdapterPosition
+                    val to = t.bindingAdapterPosition
+                    keys.add(to, keys.removeAt(from))
+                    rv.adapter?.notifyItemMoved(from, to)
+                    return true
+                }
+                override fun onSwiped(v: androidx.recyclerview.widget.RecyclerView.ViewHolder, d: Int) {}
+                override fun clearView(rv: androidx.recyclerview.widget.RecyclerView, v: androidx.recyclerview.widget.RecyclerView.ViewHolder) {
+                    super.clearView(rv, v)
+                    rv.adapter?.notifyDataSetChanged()
+                }
+            }).attachToRecyclerView(list)
+
+            val box = android.widget.LinearLayout(this).apply {
+                orientation = android.widget.LinearLayout.VERTICAL
+                addView(android.widget.TextView(context).apply {
+                    setText(R.string.call_button_order_hint)
+                    setTextColor(textColor)
+                    alpha = 0.6f
+                    setPadding(pad, pad / 2, pad, 0)
+                })
+                addView(list)
+            }
+            androidx.appcompat.app.AlertDialog.Builder(this)
+                .setPositiveButton(org.daystack.commons.R.string.ok) { _, _ -> config.callButtonOrder = keys.joinToString(",") }
+                .setNegativeButton(org.daystack.commons.R.string.cancel, null)
+                .setNeutralButton(R.string.reset) { _, _ -> config.callButtonOrder = "" }
+                .apply { setupDialogStuff(box, this, titleId = R.string.call_button_order) }
+        }
+    }
 
     private fun setupSwipeActions() {
         fun bind(holder: android.view.View, value: android.widget.TextView, get: () -> Int, set: (Int) -> Unit) {
