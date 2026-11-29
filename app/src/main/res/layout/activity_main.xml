@@ -44,7 +44,7 @@
         app:tabRippleColor="@null" />
 
     <!-- Opaque strip under the status bar so scrolled content never shows behind the clock and icons. -->
-    <View
+    <FrameLayout
         android:id="@+id/status_scrim"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
