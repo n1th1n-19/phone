@@ -31,5 +31,6 @@ const val TAB_KEYPAD = -1
 private const val PATH = "org.daystack.phone.action."
 const val ACCEPT_CALL = PATH + "ACCEPT_CALL"
 const val DECLINE_CALL = PATH + "DECLINE_CALL"
+const val SILENCE_CALL = PATH + "SILENCE_CALL"
 
 const val DIALPAD_TONE_LENGTH_MS = 150L // The length of DTMF tones in milliseconds

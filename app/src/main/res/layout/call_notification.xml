@@ -84,8 +84,39 @@
         </LinearLayout>
 
         <View
+            android:id="@+id/notification_button_gap2"
+            android:layout_width="8dp"
+            android:layout_height="1dp" />
+
+        <LinearLayout
+            android:id="@+id/notification_silence_call"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/call_notification_button_size"
+            android:layout_weight="1"
+            android:background="@drawable/ds_notif_silence"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_volume_off_vector"
+                android:tint="#FFFFFF" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:text="@string/silence"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <View
             android:id="@+id/notification_button_gap"
-            android:layout_width="12dp"
+            android:layout_width="8dp"
             android:layout_height="1dp" />
 
         <LinearLayout

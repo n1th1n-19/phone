@@ -22,6 +22,7 @@ class CallNotificationManager(private val context: Context) {
         private const val CALL_NOTIFICATION_ID = 42
         private const val ACCEPT_CALL_CODE = 0
         private const val DECLINE_CALL_CODE = 1
+        private const val SILENCE_CALL_CODE = 2
     }
 
     private val notificationManager = context.notificationManager
@@ -61,6 +62,13 @@ class CallNotificationManager(private val context: Context) {
                     PendingIntent.FLAG_CANCEL_CURRENT or PendingIntent.FLAG_MUTABLE
                 )
 
+            val silencePendingIntent = PendingIntent.getBroadcast(
+                context,
+                SILENCE_CALL_CODE,
+                Intent(context, CallActionReceiver::class.java).apply { action = SILENCE_CALL },
+                PendingIntent.FLAG_CANCEL_CURRENT or PendingIntent.FLAG_MUTABLE
+            )
+
             var callerName = callContact.name.ifEmpty { context.getString(R.string.unknown_caller) }
             if (callContact.numberLabel.isNotEmpty()) {
                 callerName += " - ${callContact.numberLabel}"
@@ -79,6 +87,9 @@ class CallNotificationManager(private val context: Context) {
                 setText(R.id.notification_call_status, context.getString(contentTextId))
                 setVisibleIf(R.id.notification_accept_call, callState == Call.STATE_RINGING)
                 setVisibleIf(R.id.notification_button_gap, callState == Call.STATE_RINGING)
+                setVisibleIf(R.id.notification_silence_call, callState == Call.STATE_RINGING)
+                setVisibleIf(R.id.notification_button_gap2, callState == Call.STATE_RINGING)
+                setOnClickPendingIntent(R.id.notification_silence_call, silencePendingIntent)
                 setText(
                     R.id.notification_decline_label,
                     context.getString(if (callState == Call.STATE_RINGING) R.string.decline else R.string.hang_up)
