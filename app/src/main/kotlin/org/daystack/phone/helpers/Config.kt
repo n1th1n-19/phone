@@ -122,6 +122,11 @@ class Config(context: Context) : BaseConfig(context) {
         get() = prefs.getStringSet(SPAM_NUMBERS, emptySet()) ?: emptySet()
         set(value) = prefs.edit { putStringSet(SPAM_NUMBERS, value) }
 
+    /** Comma-separated in-call button ids, in display order. */
+    var callButtonOrder: String
+        get() = prefs.getString("call_button_order", "") ?: ""
+        set(value) = prefs.edit { putString("call_button_order", value) }
+
     var recordNoticeShown: Boolean
         get() = prefs.getBoolean(RECORD_NOTICE_SHOWN, false)
         set(value) = prefs.edit { putBoolean(RECORD_NOTICE_SHOWN, value) }

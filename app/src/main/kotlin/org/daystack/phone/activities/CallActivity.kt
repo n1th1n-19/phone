@@ -14,6 +14,8 @@ import android.os.Looper
 import android.os.PowerManager
 import android.telecom.Call
 import android.telecom.CallAudioState
+import android.content.ClipData
+import android.view.DragEvent
 import android.view.KeyEvent
 import android.view.MotionEvent
 import android.view.View
@@ -130,7 +132,57 @@ class CallActivity : SimpleActivity() {
         return false
     }
 
+    private fun controlButtons() = binding.run {
+        listOf(
+            callToggleMicrophone, callToggleSpeaker, callDialpad, callRecord, callToggleHold,
+            callAdd, callNote, callManage, callSwap, callMerge
+        )
+    }
+
+    private fun applyButtonOrder(ids: List<Int>) {
+        binding.buttonGrid.referencedIds = ids.toIntArray()
+    }
+
+    /** Long-press a control and drag it over another to reorder; order is saved on drop. */
+    private fun setupButtonReorder() {
+        val defaults = controlButtons().map { it.id }
+        val saved = config.callButtonOrder.split(',').mapNotNull { it.toIntOrNull() }.filter { it in defaults }
+        val order = (saved + defaults.filter { it !in saved }).toMutableList()
+        applyButtonOrder(order)
+
+        controlButtons().forEach { button ->
+            button.setOnLongClickListener {
+                it.performHapticFeedback(android.view.HapticFeedbackConstants.LONG_PRESS)
+                it.startDragAndDrop(ClipData.newPlainText("", ""), View.DragShadowBuilder(it), it, 0)
+                true
+            }
+            button.setOnDragListener { target, event ->
+                val dragged = event.localState as? View ?: return@setOnDragListener false
+                when (event.action) {
+                    DragEvent.ACTION_DRAG_STARTED -> { if (target === dragged) target.alpha = 0.3f; true }
+                    DragEvent.ACTION_DRAG_ENTERED -> {
+                        val from = order.indexOf(dragged.id)
+                        val to = order.indexOf(target.id)
+                        if (target !== dragged && from >= 0 && to >= 0) {
+                            order.add(to, order.removeAt(from))
+                            applyButtonOrder(order)
+                        }
+                        true
+                    }
+                    DragEvent.ACTION_DROP -> true
+                    DragEvent.ACTION_DRAG_ENDED -> {
+                        target.alpha = 1f
+                        if (target === dragged) config.callButtonOrder = order.joinToString(",")
+                        true
+                    }
+                    else -> true
+                }
+            }
+        }
+    }
+
     private fun initButtons() = binding.apply {
+        setupButtonReorder()
         if (config.disableSwipeToAnswer) {
             callDraggable.beGone()
             callDraggableBackground.beGone()
