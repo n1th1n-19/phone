@@ -367,7 +367,7 @@ class CallActivity : SimpleActivity() {
         callDraggableBackground.drawable.mutate().setTint(getProperTextColor())
 
         callDraggable.setBackgroundResource(R.drawable.ds_call_knob)
-        callDraggable.drawable.mutate().setTint(0xFF000000.toInt())
+        callDraggable.setImageDrawable(null)
         callTrackFill.visibility = View.INVISIBLE
         val declineColor = getColor(R.color.md_red_400)
         val acceptColor = getColor(R.color.md_green_400)
@@ -431,8 +431,6 @@ class CallActivity : SimpleActivity() {
                             }
                             start()
                         }
-                        callDraggable.setImageDrawable(getDrawable(R.drawable.ic_phone_down_vector))
-                        callDraggable.drawable.mutate().setTint(0xFF000000.toInt())
                         callLeftArrow.animate().alpha(1f)
                         callRightArrow.animate().alpha(1f)
                         stopAnimation = false
@@ -456,12 +454,6 @@ class CallActivity : SimpleActivity() {
                             circle.animate().scaleX(1.25f).scaleY(1.25f).setDuration(90).start()
                         }.start()
                         callDraggable.postDelayed({ if (accept) acceptCall() else endCall() }, 130)
-                    } else {
-                        val toRight = callDraggable.x > initialDraggableX
-                        val green = toRight != isRtl
-                        callDraggable.setImageDrawable(
-                            getDrawable(if (green) R.drawable.ic_phone_green_vector else R.drawable.ic_phone_down_red_vector)
-                        )
                     }
                 }
             }
